@@ -23,7 +23,7 @@ HighLevel is the source of truth. The service keeps almost nothing:
 ## Request flow
 
 1. Ingest: parse, normalize, honeypot check, and `processLead`.
-2. `processLead` searches for an existing contact, handles a repeat inquiry, upserts the contact
+2. `processLead` upserts the contact (HighLevel reports whether it was new), handles a repeat inquiry
    (without tags), routes, picks an agent, assigns, adds tags, and writes the custom fields.
 3. An outbound message webhook calls `recordFirstResponse`, which computes minutes and swaps tags.
 4. The cron calls `runEscalation`. It tags first and creates the task second, and removes the tag if
