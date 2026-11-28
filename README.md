@@ -20,7 +20,7 @@ Built by [Sooner Tech Solutions](https://soonertechsolutions.com), Oklahoma City
 
 ## Verification status (read this first)
 
-- **Verified in automated tests:** 165 tests pass against a stateful in memory fake of the HighLevel API,
+- **Verified in automated tests:** 167 tests pass against a stateful in memory fake of the HighLevel API,
   including a 200 lead bulk test. Typecheck, lint, format and a Cloudflare dry run pass in CI.
 - **Verified live (2026-11-28):** the service ran against a free HighLevel developer sandbox that holds
   only fictional data. Custom field creation, field updates and clearing, tag add and remove, contact
@@ -137,7 +137,7 @@ HighLevel's contact owner is not set.
 ## Tests
 
 ```bash
-npm test              # 165 tests, about half a second
+npm test              # 167 tests, about half a second
 npm run test:coverage
 npm run typecheck && npm run lint && npm run format:check
 ```
