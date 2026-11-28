@@ -1,0 +1,32 @@
+[
+  {
+    "id": "luxury-buyers-73116",
+    "name": "Luxury buyers in 73116 and 73120",
+    "team": "Luxury",
+    "sortOrder": 10,
+    "intents": ["buy"],
+    "zipPrefixes": ["73116", "73120"]
+  },
+  {
+    "id": "sellers-to-listings",
+    "name": "Sellers go to Listings",
+    "team": "Listings",
+    "sortOrder": 20,
+    "intents": ["sell"]
+  },
+  {
+    "id": "renters-to-rentals",
+    "name": "Renters go to Rentals",
+    "team": "Rentals",
+    "sortOrder": 30,
+    "intents": ["rent"]
+  },
+  {
+    "id": "portal-buyers",
+    "name": "Portal buyers",
+    "team": "Portal Buyers",
+    "sortOrder": 40,
+    "channels": ["portal"],
+    "intents": ["buy"]
+  }
+]

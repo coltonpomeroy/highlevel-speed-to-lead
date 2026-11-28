@@ -1,0 +1,22 @@
+name = "highlevel-speed-to-lead"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+
+# Escalation check, same cadence as the Salesforce demo's scheduled job.
+[triggers]
+crons = ["*/5 * * * *"]
+
+# Non secret settings. Secrets are set with `wrangler secret put`:
+#   GHL_TOKEN, INGEST_KEY, GHL_WEBHOOK_PUBLIC_KEY
+[vars]
+GHL_LOCATION_ID = ""
+GHL_ALLOWED_LOCATION_IDS = ""
+GHL_BLOCKED_LOCATION_IDS = ""
+SAMPLE_TAG = "sample-data"
+ESCALATION_MINUTES = "10"
+FAST_RESPONSE_MINUTES = "5"
+
+# Optional: durable round robin state. Create with `wrangler kv namespace create ROTATION`.
+# [[kv_namespaces]]
+# binding = "ROTATION"
+# id = "<namespace id>"

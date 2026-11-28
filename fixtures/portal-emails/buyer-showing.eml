@@ -1,0 +1,14 @@
+From: leads@samplehomes.example
+To: inbox@redriversample.example
+Subject: New buyer inquiry: 214 Sample Oak Ln, Oklahoma City, OK 73116
+Date: Sat, 28 Nov 2026 10:02:11 -0600
+Message-ID: <fixture-portal-0001@samplehomes.example>
+X-Portal-Name: Sample Homes portal
+
+You have a new lead from Sample Homes (fictional portal, sample data).
+
+Name: jordan EXAMPLE
+Email: Jordan.Example@Example.com
+Phone: (405) 555-0142
+Property: 214 Sample Oak Ln, Oklahoma City, OK 73116
+Message: I'd like to schedule a showing this weekend.

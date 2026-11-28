@@ -1,0 +1,6 @@
+{
+  "escalationMinutes": 10,
+  "fastResponseMinutes": 5,
+  "routingEnabled": true,
+  "escalationEnabled": true
+}

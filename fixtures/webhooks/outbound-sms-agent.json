@@ -1,0 +1,13 @@
+{
+  "type": "OutboundMessage",
+  "webhookId": "fixture-wh-0001",
+  "locationId": "demoLocation000000001",
+  "contactId": "c_1",
+  "conversationId": "conv_1",
+  "direction": "outbound",
+  "messageType": "SMS",
+  "messageTypeString": "TYPE_SMS",
+  "userId": "user_avery",
+  "body": "Hi Jordan, this is Avery from Red River Sample Realty (sample data).",
+  "dateAdded": "2026-11-28T16:03:00.000Z"
+}

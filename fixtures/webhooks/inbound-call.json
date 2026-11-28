@@ -1,0 +1,12 @@
+{
+  "type": "InboundMessage",
+  "webhookId": "fixture-wh-0003",
+  "locationId": "demoLocation000000001",
+  "contactId": "c_9",
+  "conversationId": "conv_9",
+  "direction": "inbound",
+  "messageType": "CALL",
+  "messageTypeString": "TYPE_CALL",
+  "status": "voicemail",
+  "dateAdded": "2026-11-28T16:30:00.000Z"
+}

@@ -1,0 +1,15 @@
+[
+  { "id": "avery-sample", "name": "Avery Sample", "team": "Portal Buyers", "userId": null, "active": true },
+  { "id": "blake-example", "name": "Blake Example", "team": "Portal Buyers", "userId": null, "active": true },
+  { "id": "casey-demo", "name": "Casey Demo", "team": "Listings", "userId": null, "active": true },
+  {
+    "id": "drew-placeholder",
+    "name": "Drew Placeholder",
+    "team": "Listings",
+    "userId": null,
+    "active": true
+  },
+  { "id": "emery-sample", "name": "Emery Sample", "team": "Rentals", "userId": null, "active": true },
+  { "id": "finley-example", "name": "Finley Example", "team": "Luxury", "userId": null, "active": true },
+  { "id": "gray-demo", "name": "Gray Demo", "team": "Luxury", "userId": null, "active": true }
+]

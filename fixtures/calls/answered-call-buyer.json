@@ -1,0 +1,10 @@
+{
+  "call_id": "fixture-call-0002",
+  "caller_number": "9185550121",
+  "caller_name": "",
+  "tracking_label": "Sample call tracking",
+  "campaign": "Buyer line (sample campaign)",
+  "started_at": "2026-11-28T17:05:30.000Z",
+  "duration_seconds": 214,
+  "status": "answered"
+}

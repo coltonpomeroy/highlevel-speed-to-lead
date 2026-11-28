@@ -1,0 +1,36 @@
+{
+  "name": "highlevel-speed-to-lead",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Brokerage Speed to Lead for HighLevel: multi channel lead ingest, rule based routing, round robin, response timer, escalation. Built by Sooner Tech Solutions.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.7"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "bundle:check": "esbuild apps/worker/src/index.ts --bundle --format=esm --platform=neutral --main-fields=module,main --outfile=/tmp/stl-worker-bundle.js --log-level=warning",
+    "seed": "node --experimental-transform-types --no-warnings apps/seed/src/index.ts",
+    "dev": "wrangler dev --config apps/worker/wrangler.toml"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.17.0",
+    "@types/node": "^22.10.0",
+    "@vitest/coverage-v8": "^2.1.8",
+    "eslint": "^9.17.0",
+    "prettier": "^3.4.2",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.18.0",
+    "vitest": "^2.1.8"
+  }
+}

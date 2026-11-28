@@ -1,0 +1,11 @@
+{
+  "type": "OutboundMessage",
+  "webhookId": "fixture-wh-0002",
+  "locationId": "demoLocation000000001",
+  "contactId": "c_1",
+  "conversationId": "conv_1",
+  "messageType": "InternalComment",
+  "userId": "user_avery",
+  "body": "Note to self, call after lunch.",
+  "dateAdded": "2026-11-28T16:01:00.000Z"
+}

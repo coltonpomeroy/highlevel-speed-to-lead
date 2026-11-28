@@ -1,0 +1,1602 @@
+[
+  {
+    "lead": {
+      "channel": "web_form",
+      "intent": "buy",
+      "firstName": "Taylor",
+      "lastName": "Dummerfield 001",
+      "name": "Taylor Dummerfield 001",
+      "email": "sample.lead.001@example.com",
+      "phone": "+14055550100",
+      "postalCode": "73120",
+      "source": "Sample website form",
+      "sourceId": "seed-001",
+      "receivedAt": "2026-11-15T07:50:29.707Z"
+    },
+    "respondedAfterMinutes": 2.8
+  },
+  {
+    "lead": {
+      "channel": "web_form",
+      "intent": "buy",
+      "firstName": "Jordan",
+      "lastName": "Mockridge 002",
+      "name": "Jordan Mockridge 002",
+      "email": "sample.lead.002@example.com",
+      "phone": "+19185550101",
+      "postalCode": "73142",
+      "source": "Sample website form",
+      "sourceId": "seed-002",
+      "receivedAt": "2026-11-20T10:03:29.707Z"
+    },
+    "respondedAfterMinutes": 13.5
+  },
+  {
+    "lead": {
+      "channel": "call",
+      "intent": "unknown",
+      "firstName": "Morgan",
+      "lastName": "Demoson 003",
+      "name": "Morgan Demoson 003",
+      "email": "sample.lead.003@example.com",
+      "phone": "+15805550102",
+      "postalCode": "73162",
+      "source": "Sample call tracking",
+      "sourceId": "seed-003",
+      "receivedAt": "2026-11-20T06:43:29.707Z"
+    },
+    "respondedAfterMinutes": 1.6
+  },
+  {
+    "lead": {
+      "channel": "portal",
+      "intent": "buy",
+      "firstName": "Skyler",
+      "lastName": "Demoson 004",
+      "name": "Skyler Demoson 004",
+      "email": "sample.lead.004@example.com",
+      "phone": "+14055550103",
+      "postalCode": "73120",
+      "source": "Sample Homes portal",
+      "sourceId": "seed-004",
+      "receivedAt": "2026-11-20T00:18:29.707Z"
+    },
+    "respondedAfterMinutes": 4.2
+  },
+  {
+    "lead": {
+      "channel": "web_form",
+      "intent": "sell",
+      "firstName": "Reese",
+      "lastName": "Testwell 005",
+      "name": "Reese Testwell 005",
+      "email": "sample.lead.005@example.com",
+      "phone": "+19185550104",
+      "postalCode": "73099",
+      "source": "Sample website form",
+      "sourceId": "seed-005",
+      "receivedAt": "2026-11-27T21:55:29.707Z"
+    },
+    "respondedAfterMinutes": 152.5
+  },
+  {
+    "lead": {
+      "channel": "call",
+      "intent": "buy",
+      "firstName": "Devon",
+      "lastName": "Fakeman 006",
+      "name": "Devon Fakeman 006",
+      "email": "sample.lead.006@example.com",
+      "phone": "+15805550105",
+      "postalCode": "73116",
+      "source": "Sample call tracking",
+      "sourceId": "seed-006",
+      "receivedAt": "2026-11-22T19:06:29.707Z"
+    },
+    "respondedAfterMinutes": 26.7
+  },
+  {
+    "lead": {
+      "channel": "web_form",
+      "intent": "buy",
+      "firstName": "Taylor",
+      "lastName": "Demoson 007",
+      "name": "Taylor Demoson 007",
+      "email": "sample.lead.007@example.com",
+      "phone": "+14055550106",
+      "postalCode": "73112",
+      "source": "Sample website form",
+      "sourceId": "seed-007",
+      "receivedAt": "2026-11-16T02:01:29.707Z"
+    },
+    "respondedAfterMinutes": 185.6
+  },
+  {
+    "lead": {
+      "channel": "portal",
+      "intent": "rent",
+      "firstName": "Sawyer",
+      "lastName": "Testwell 008",
+      "name": "Sawyer Testwell 008",
+      "email": "sample.lead.008@example.com",
+      "phone": "+19185550107",
+      "postalCode": "73118",
+      "source": "Sample Homes portal",
+      "sourceId": "seed-008",
+      "receivedAt": "2026-11-15T14:51:29.707Z"
+    },
+    "respondedAfterMinutes": 106.4
+  },
+  {
+    "lead": {
+      "channel": "web_form",
+      "intent": "buy",
+      "firstName": "Hayden",
+      "lastName": "Testwell 009",
+      "name": "Hayden Testwell 009",
+      "email": "sample.lead.009@example.com",
+      "phone": "+15805550108",
+      "postalCode": "73120",
+      "source": "Sample website form",
+      "sourceId": "seed-009",
+      "receivedAt": "2026-11-27T00:28:29.707Z"
+    },
+    "respondedAfterMinutes": 1.8
+  },
+  {
+    "lead": {
+      "channel": "portal",
+      "intent": "rent",
+      "firstName": "Rowan",
+      "lastName": "Dummerfield 010",
+      "name": "Rowan Dummerfield 010",
+      "email": "sample.lead.010@example.com",
+      "phone": "+14055550109",
+      "postalCode": "73099",
+      "source": "Sample Homes portal",
+      "sourceId": "seed-010",
+      "receivedAt": "2026-11-17T10:20:29.707Z"
+    },
+    "respondedAfterMinutes": 0.8
+  },
+  {
+    "lead": {
+      "channel": "portal",
+      "intent": "buy",
+      "firstName": "Jordan",
+      "lastName": "Testwell 011",
+      "name": "Jordan Testwell 011",
+      "email": "sample.lead.011@example.com",
+      "phone": "+19185550110",
+      "postalCode": "73116",
+      "source": "Sample Homes portal",
+      "sourceId": "seed-011",
+      "receivedAt": "2026-11-17T22:26:29.707Z"
+    },
+    "respondedAfterMinutes": 19.8
+  },
+  {
+    "lead": {
+      "channel": "portal",
+      "intent": "buy",
+      "firstName": "Devon",
+      "lastName": "Testwell 012",
+      "name": "Devon Testwell 012",
+      "email": "sample.lead.012@example.com",
+      "phone": "+15805550111",
+      "postalCode": "73112",
+      "source": "Sample Homes portal",
+      "sourceId": "seed-012",
+      "receivedAt": "2026-11-19T03:42:29.707Z"
+    },
+    "respondedAfterMinutes": 1.7
+  },
+  {
+    "lead": {
+      "channel": "portal",
+      "intent": "buy",
+      "firstName": "Parker",
+      "lastName": "Mockridge 013",
+      "name": "Parker Mockridge 013",
+      "email": "sample.lead.013@example.com",
+      "phone": "+14055550112",
+      "postalCode": "73116",
+      "source": "Sample Homes portal",
+      "sourceId": "seed-013",
+      "receivedAt": "2026-11-27T10:53:29.707Z"
+    },
+    "respondedAfterMinutes": 3.4
+  },
+  {
+    "lead": {
+      "channel": "web_form",
+      "intent": "sell",
+      "firstName": "Quinn",
+      "lastName": "Dummerfield 014",
+      "name": "Quinn Dummerfield 014",
+      "email": "sample.lead.014@example.com",
+      "phone": "+19185550113",
+      "postalCode": "73162",
+      "source": "Sample website form",
+      "sourceId": "seed-014",
+      "receivedAt": "2026-11-26T11:40:29.707Z"
+    },
+    "respondedAfterMinutes": 4.5
+  },
+  {
+    "lead": {
+      "channel": "portal",
+      "intent": "buy",
+      "firstName": "Hayden",
+      "lastName": "Samplestone 015",
+      "name": "Hayden Samplestone 015",
+      "email": "sample.lead.015@example.com",
+      "phone": "+15805550114",
+      "postalCode": "73120",
+      "source": "Sample Homes portal",
+      "sourceId": "seed-015",
+      "receivedAt": "2026-11-15T16:05:29.707Z"
+    },
+    "respondedAfterMinutes": 15.2
+  },
+  {
+    "lead": {
+      "channel": "web_form",
+      "intent": "buy",
+      "firstName": "Riley",
+      "lastName": "Dummerfield 016",
+      "name": "Riley Dummerfield 016",
+      "email": "sample.lead.016@example.com",
+      "phone": "+14055550115",
+      "postalCode": "73099",
+      "source": "Sample website form",
+      "sourceId": "seed-016",
+      "receivedAt": "2026-11-17T04:17:29.707Z"
+    },
+    "respondedAfterMinutes": 2.1
+  },
+  {
+    "lead": {
+      "channel": "portal",
+      "intent": "buy",
+      "firstName": "Rowan",
+      "lastName": "Testwell 017",
+      "name": "Rowan Testwell 017",
+      "email": "sample.lead.017@example.com",
+      "phone": "+19185550116",
+      "postalCode": "73162",
+      "source": "Sample Homes portal",
+      "sourceId": "seed-017",
+      "receivedAt": "2026-11-24T17:07:29.707Z"
+    },
+    "respondedAfterMinutes": 153.5
+  },
+  {
+    "lead": {
+      "channel": "referral",
+      "intent": "buy",
+      "firstName": "Reese",
+      "lastName": "Exampleton 018",
+      "name": "Reese Exampleton 018",
+      "email": "sample.lead.018@example.com",
+      "phone": "+15805550117",
+      "postalCode": "73112",
+      "source": "Sample referral",
+      "sourceId": "seed-018",
+      "receivedAt": "2026-11-28T03:07:29.707Z"
+    },
+    "respondedAfterMinutes": 11.1
+  },
+  {
+    "lead": {
+      "channel": "web_form",
+      "intent": "rent",
+      "firstName": "Parker",
+      "lastName": "Demoson 019",
+      "name": "Parker Demoson 019",
+      "email": "sample.lead.019@example.com",
+      "phone": "+14055550118",
+      "postalCode": "73099",
+      "source": "Sample website form",
+      "sourceId": "seed-019",
+      "receivedAt": "2026-11-21T06:57:29.707Z"
+    },
+    "respondedAfterMinutes": 2
+  },
+  {
+    "lead": {
+      "channel": "call",
+      "intent": "unknown",
+      "firstName": "Morgan",
+      "lastName": "Demoson 020",
+      "name": "Morgan Demoson 020",
+      "email": "sample.lead.020@example.com",
+      "phone": "+19185550119",
+      "postalCode": "73013",
+      "source": "Sample call tracking",
+      "sourceId": "seed-020",
+      "receivedAt": "2026-11-23T10:07:29.707Z"
+    },
+    "respondedAfterMinutes": 3.6
+  },
+  {
+    "lead": {
+      "channel": "web_form",
+      "intent": "buy",
+      "firstName": "Riley",
+      "lastName": "Samplestone 021",
+      "name": "Riley Samplestone 021",
+      "email": "sample.lead.021@example.com",
+      "phone": "+15805550120",
+      "postalCode": "73120",
+      "source": "Sample website form",
+      "sourceId": "seed-021",
+      "receivedAt": "2026-11-24T15:13:29.707Z"
+    },
+    "respondedAfterMinutes": 3.1
+  },
+  {
+    "lead": {
+      "channel": "referral",
+      "intent": "sell",
+      "firstName": "Taylor",
+      "lastName": "Demoson 022",
+      "name": "Taylor Demoson 022",
+      "email": "sample.lead.022@example.com",
+      "phone": "+14055550121",
+      "postalCode": "73112",
+      "source": "Sample referral",
+      "sourceId": "seed-022",
+      "receivedAt": "2026-11-22T13:45:29.707Z"
+    },
+    "respondedAfterMinutes": 95.6
+  },
+  {
+    "lead": {
+      "channel": "portal",
+      "intent": "rent",
+      "firstName": "Sawyer",
+      "lastName": "Mockridge 023",
+      "name": "Sawyer Mockridge 023",
+      "email": "sample.lead.023@example.com",
+      "phone": "+19185550122",
+      "postalCode": "73099",
+      "source": "Sample Homes portal",
+      "sourceId": "seed-023",
+      "receivedAt": "2026-11-26T00:28:29.707Z"
+    },
+    "respondedAfterMinutes": 24.4
+  },
+  {
+    "lead": {
+      "channel": "call",
+      "intent": "unknown",
+      "firstName": "Skyler",
+      "lastName": "Testwell 024",
+      "name": "Skyler Testwell 024",
+      "email": "sample.lead.024@example.com",
+      "phone": "+15805550123",
+      "postalCode": "73120",
+      "source": "Sample call tracking",
+      "sourceId": "seed-024",
+      "receivedAt": "2026-11-23T13:11:29.707Z"
+    },
+    "respondedAfterMinutes": 0.7
+  },
+  {
+    "lead": {
+      "channel": "portal",
+      "intent": "buy",
+      "firstName": "Riley",
+      "lastName": "Testwell 025",
+      "name": "Riley Testwell 025",
+      "email": "sample.lead.025@example.com",
+      "phone": "+14055550124",
+      "postalCode": "73120",
+      "source": "Sample Homes portal",
+      "sourceId": "seed-025",
+      "receivedAt": "2026-11-21T05:23:29.707Z"
+    },
+    "respondedAfterMinutes": 0.8
+  },
+  {
+    "lead": {
+      "channel": "call",
+      "intent": "rent",
+      "firstName": "Parker",
+      "lastName": "Placeholder 026",
+      "name": "Parker Placeholder 026",
+      "email": "sample.lead.026@example.com",
+      "phone": "+19185550125",
+      "postalCode": "73116",
+      "source": "Sample call tracking",
+      "sourceId": "seed-026",
+      "receivedAt": "2026-11-25T18:59:29.707Z"
+    },
+    "respondedAfterMinutes": 0.7
+  },
+  {
+    "lead": {
+      "channel": "web_form",
+      "intent": "unknown",
+      "firstName": "Quinn",
+      "lastName": "Demoson 027",
+      "name": "Quinn Demoson 027",
+      "email": "sample.lead.027@example.com",
+      "phone": "+15805550126",
+      "postalCode": "73013",
+      "source": "Sample website form",
+      "sourceId": "seed-027",
+      "receivedAt": "2026-11-18T07:02:29.707Z"
+    },
+    "respondedAfterMinutes": 0.7
+  },
+  {
+    "lead": {
+      "channel": "portal",
+      "intent": "buy",
+      "firstName": "Morgan",
+      "lastName": "Fakeman 028",
+      "name": "Morgan Fakeman 028",
+      "email": "sample.lead.028@example.com",
+      "phone": "+14055550127",
+      "postalCode": "73013",
+      "source": "Sample Homes portal",
+      "sourceId": "seed-028",
+      "receivedAt": "2026-11-20T10:02:29.707Z"
+    },
+    "respondedAfterMinutes": 4
+  },
+  {
+    "lead": {
+      "channel": "call",
+      "intent": "sell",
+      "firstName": "Morgan",
+      "lastName": "Dummerfield 029",
+      "name": "Morgan Dummerfield 029",
+      "email": "sample.lead.029@example.com",
+      "phone": "+19185550128",
+      "postalCode": "73112",
+      "source": "Sample call tracking",
+      "sourceId": "seed-029",
+      "receivedAt": "2026-11-24T18:33:29.707Z"
+    },
+    "respondedAfterMinutes": 2.6
+  },
+  {
+    "lead": {
+      "channel": "web_form",
+      "intent": "sell",
+      "firstName": "Devon",
+      "lastName": "Samplestone 030",
+      "name": "Devon Samplestone 030",
+      "email": "sample.lead.030@example.com",
+      "phone": "+15805550129",
+      "postalCode": "73013",
+      "source": "Sample website form",
+      "sourceId": "seed-030",
+      "receivedAt": "2026-11-15T13:28:29.707Z"
+    },
+    "respondedAfterMinutes": 0.9
+  },
+  {
+    "lead": {
+      "channel": "web_form",
+      "intent": "rent",
+      "firstName": "Hayden",
+      "lastName": "Demoson 031",
+      "name": "Hayden Demoson 031",
+      "email": "sample.lead.031@example.com",
+      "phone": "+14055550130",
+      "postalCode": "73118",
+      "source": "Sample website form",
+      "sourceId": "seed-031",
+      "receivedAt": "2026-11-23T01:02:29.707Z"
+    },
+    "respondedAfterMinutes": 2.6
+  },
+  {
+    "lead": {
+      "channel": "call",
+      "intent": "buy",
+      "firstName": "Jordan",
+      "lastName": "Testwell 032",
+      "name": "Jordan Testwell 032",
+      "email": "sample.lead.032@example.com",
+      "phone": "+19185550131",
+      "postalCode": "73118",
+      "source": "Sample call tracking",
+      "sourceId": "seed-032",
+      "receivedAt": "2026-11-26T12:36:29.707Z"
+    },
+    "respondedAfterMinutes": 15.3
+  },
+  {
+    "lead": {
+      "channel": "portal",
+      "intent": "buy",
+      "firstName": "Morgan",
+      "lastName": "Mockridge 033",
+      "name": "Morgan Mockridge 033",
+      "email": "sample.lead.033@example.com",
+      "phone": "+15805550132",
+      "postalCode": "73013",
+      "source": "Sample Homes portal",
+      "sourceId": "seed-033",
+      "receivedAt": "2026-11-22T20:45:29.707Z"
+    },
+    "respondedAfterMinutes": 4.1
+  },
+  {
+    "lead": {
+      "channel": "web_form",
+      "intent": "sell",
+      "firstName": "Parker",
+      "lastName": "Samplestone 034",
+      "name": "Parker Samplestone 034",
+      "email": "sample.lead.034@example.com",
+      "phone": "+14055550133",
+      "postalCode": "73162",
+      "source": "Sample website form",
+      "sourceId": "seed-034",
+      "receivedAt": "2026-11-20T01:05:29.707Z"
+    },
+    "respondedAfterMinutes": 23.5
+  },
+  {
+    "lead": {
+      "channel": "referral",
+      "intent": "buy",
+      "firstName": "Rowan",
+      "lastName": "Placeholder 035",
+      "name": "Rowan Placeholder 035",
+      "email": "sample.lead.035@example.com",
+      "phone": "+19185550134",
+      "postalCode": "73112",
+      "source": "Sample referral",
+      "sourceId": "seed-035",
+      "receivedAt": "2026-11-20T20:16:29.707Z"
+    },
+    "respondedAfterMinutes": 117.5
+  },
+  {
+    "lead": {
+      "channel": "web_form",
+      "intent": "rent",
+      "firstName": "Quinn",
+      "lastName": "Samplestone 036",
+      "name": "Quinn Samplestone 036",
+      "email": "sample.lead.036@example.com",
+      "phone": "+15805550135",
+      "postalCode": "73116",
+      "source": "Sample website form",
+      "sourceId": "seed-036",
+      "receivedAt": "2026-11-26T16:32:29.707Z"
+    },
+    "respondedAfterMinutes": 1.2
+  },
+  {
+    "lead": {
+      "channel": "web_form",
+      "intent": "sell",
+      "firstName": "Taylor",
+      "lastName": "Mockridge 037",
+      "name": "Taylor Mockridge 037",
+      "email": "sample.lead.037@example.com",
+      "phone": "+14055550136",
+      "postalCode": "73118",
+      "source": "Sample website form",
+      "sourceId": "seed-037",
+      "receivedAt": "2026-11-16T06:30:29.707Z"
+    },
+    "respondedAfterMinutes": 50
+  },
+  {
+    "lead": {
+      "channel": "web_form",
+      "intent": "buy",
+      "firstName": "Morgan",
+      "lastName": "Demoson 038",
+      "name": "Morgan Demoson 038",
+      "email": "sample.lead.038@example.com",
+      "phone": "+19185550137",
+      "postalCode": "73142",
+      "source": "Sample website form",
+      "sourceId": "seed-038",
+      "receivedAt": "2026-11-21T16:59:29.707Z"
+    },
+    "respondedAfterMinutes": 95.8
+  },
+  {
+    "lead": {
+      "channel": "call",
+      "intent": "sell",
+      "firstName": "Riley",
+      "lastName": "Dummerfield 039",
+      "name": "Riley Dummerfield 039",
+      "email": "sample.lead.039@example.com",
+      "phone": "+15805550138",
+      "postalCode": "73162",
+      "source": "Sample call tracking",
+      "sourceId": "seed-039",
+      "receivedAt": "2026-11-19T07:55:29.707Z"
+    },
+    "respondedAfterMinutes": 4.6
+  },
+  {
+    "lead": {
+      "channel": "web_form",
+      "intent": "rent",
+      "firstName": "Rowan",
+      "lastName": "Mockridge 040",
+      "name": "Rowan Mockridge 040",
+      "email": "sample.lead.040@example.com",
+      "phone": "+14055550139",
+      "postalCode": "73013",
+      "source": "Sample website form",
+      "sourceId": "seed-040",
+      "receivedAt": "2026-11-18T10:28:29.707Z"
+    },
+    "respondedAfterMinutes": 170.6
+  },
+  {
+    "lead": {
+      "channel": "web_form",
+      "intent": "buy",
+      "firstName": "Jordan",
+      "lastName": "Placeholder 041",
+      "name": "Jordan Placeholder 041",
+      "email": "sample.lead.041@example.com",
+      "phone": "+19185550140",
+      "postalCode": "73099",
+      "source": "Sample website form",
+      "sourceId": "seed-041",
+      "receivedAt": "2026-11-21T00:36:29.707Z"
+    },
+    "respondedAfterMinutes": 5.3
+  },
+  {
+    "lead": {
+      "channel": "portal",
+      "intent": "rent",
+      "firstName": "Devon",
+      "lastName": "Mockridge 042",
+      "name": "Devon Mockridge 042",
+      "email": "sample.lead.042@example.com",
+      "phone": "+15805550141",
+      "postalCode": "73013",
+      "source": "Sample Homes portal",
+      "sourceId": "seed-042",
+      "receivedAt": "2026-11-18T14:33:29.707Z"
+    },
+    "respondedAfterMinutes": 6.5
+  },
+  {
+    "lead": {
+      "channel": "call",
+      "intent": "sell",
+      "firstName": "Hayden",
+      "lastName": "Mockridge 043",
+      "name": "Hayden Mockridge 043",
+      "email": "sample.lead.043@example.com",
+      "phone": "+14055550142",
+      "postalCode": "73118",
+      "source": "Sample call tracking",
+      "sourceId": "seed-043",
+      "receivedAt": "2026-11-19T23:12:29.707Z"
+    },
+    "respondedAfterMinutes": 4.3
+  },
+  {
+    "lead": {
+      "channel": "call",
+      "intent": "buy",
+      "firstName": "Skyler",
+      "lastName": "Mockridge 044",
+      "name": "Skyler Mockridge 044",
+      "email": "sample.lead.044@example.com",
+      "phone": "+19185550143",
+      "postalCode": "73099",
+      "source": "Sample call tracking",
+      "sourceId": "seed-044",
+      "receivedAt": "2026-11-27T00:51:29.707Z"
+    },
+    "respondedAfterMinutes": 2.8
+  },
+  {
+    "lead": {
+      "channel": "portal",
+      "intent": "buy",
+      "firstName": "Taylor",
+      "lastName": "Dummerfield 045",
+      "name": "Taylor Dummerfield 045",
+      "email": "sample.lead.045@example.com",
+      "phone": "+15805550144",
+      "postalCode": "73120",
+      "source": "Sample Homes portal",
+      "sourceId": "seed-045",
+      "receivedAt": "2026-11-22T16:31:29.707Z"
+    },
+    "respondedAfterMinutes": 2.6
+  },
+  {
+    "lead": {
+      "channel": "call",
+      "intent": "unknown",
+      "firstName": "Taylor",
+      "lastName": "Mockridge 046",
+      "name": "Taylor Mockridge 046",
+      "email": "sample.lead.046@example.com",
+      "phone": "+14055550145",
+      "postalCode": "73120",
+      "source": "Sample call tracking",
+      "sourceId": "seed-046",
+      "receivedAt": "2026-11-19T10:16:29.707Z"
+    },
+    "respondedAfterMinutes": 233.3
+  },
+  {
+    "lead": {
+      "channel": "web_form",
+      "intent": "buy",
+      "firstName": "Reese",
+      "lastName": "Demoson 047",
+      "name": "Reese Demoson 047",
+      "email": "sample.lead.047@example.com",
+      "phone": "+19185550146",
+      "postalCode": "73118",
+      "source": "Sample website form",
+      "sourceId": "seed-047",
+      "receivedAt": "2026-11-20T07:17:29.707Z"
+    },
+    "respondedAfterMinutes": 343.5
+  },
+  {
+    "lead": {
+      "channel": "referral",
+      "intent": "sell",
+      "firstName": "Jordan",
+      "lastName": "Demoson 048",
+      "name": "Jordan Demoson 048",
+      "email": "sample.lead.048@example.com",
+      "phone": "+15805550147",
+      "postalCode": "73116",
+      "source": "Sample referral",
+      "sourceId": "seed-048",
+      "receivedAt": "2026-11-22T18:05:29.707Z"
+    },
+    "respondedAfterMinutes": 1.8
+  },
+  {
+    "lead": {
+      "channel": "web_form",
+      "intent": "buy",
+      "firstName": "Jordan",
+      "lastName": "Exampleton 049",
+      "name": "Jordan Exampleton 049",
+      "email": "sample.lead.049@example.com",
+      "phone": "+14055550148",
+      "postalCode": "73162",
+      "source": "Sample website form",
+      "sourceId": "seed-049",
+      "receivedAt": "2026-11-16T14:16:29.707Z"
+    },
+    "respondedAfterMinutes": 9.6
+  },
+  {
+    "lead": {
+      "channel": "portal",
+      "intent": "rent",
+      "firstName": "Reese",
+      "lastName": "Fakeman 050",
+      "name": "Reese Fakeman 050",
+      "email": "sample.lead.050@example.com",
+      "phone": "+19185550149",
+      "postalCode": "73013",
+      "source": "Sample Homes portal",
+      "sourceId": "seed-050",
+      "receivedAt": "2026-11-18T05:38:29.707Z"
+    },
+    "respondedAfterMinutes": 1.6
+  },
+  {
+    "lead": {
+      "channel": "portal",
+      "intent": "buy",
+      "firstName": "Jordan",
+      "lastName": "Testwell 051",
+      "name": "Jordan Testwell 051",
+      "email": "sample.lead.051@example.com",
+      "phone": "+15805550150",
+      "postalCode": "73120",
+      "source": "Sample Homes portal",
+      "sourceId": "seed-051",
+      "receivedAt": "2026-11-16T23:55:29.707Z"
+    },
+    "respondedAfterMinutes": 17.2
+  },
+  {
+    "lead": {
+      "channel": "portal",
+      "intent": "buy",
+      "firstName": "Parker",
+      "lastName": "Fakeman 052",
+      "name": "Parker Fakeman 052",
+      "email": "sample.lead.052@example.com",
+      "phone": "+14055550151",
+      "postalCode": "73013",
+      "source": "Sample Homes portal",
+      "sourceId": "seed-052",
+      "receivedAt": "2026-11-28T11:16:29.707Z"
+    },
+    "respondedAfterMinutes": 2.4
+  },
+  {
+    "lead": {
+      "channel": "web_form",
+      "intent": "buy",
+      "firstName": "Quinn",
+      "lastName": "Placeholder 053",
+      "name": "Quinn Placeholder 053",
+      "email": "sample.lead.053@example.com",
+      "phone": "+19185550152",
+      "postalCode": "73099",
+      "source": "Sample website form",
+      "sourceId": "seed-053",
+      "receivedAt": "2026-11-25T13:43:29.707Z"
+    },
+    "respondedAfterMinutes": 41
+  },
+  {
+    "lead": {
+      "channel": "web_form",
+      "intent": "buy",
+      "firstName": "Rowan",
+      "lastName": "Exampleton 054",
+      "name": "Rowan Exampleton 054",
+      "email": "sample.lead.054@example.com",
+      "phone": "+15805550153",
+      "postalCode": "73112",
+      "source": "Sample website form",
+      "sourceId": "seed-054",
+      "receivedAt": "2026-11-23T06:51:29.707Z"
+    },
+    "respondedAfterMinutes": 26.7
+  },
+  {
+    "lead": {
+      "channel": "portal",
+      "intent": "buy",
+      "firstName": "Taylor",
+      "lastName": "Samplestone 055",
+      "name": "Taylor Samplestone 055",
+      "email": "sample.lead.055@example.com",
+      "phone": "+14055550154",
+      "postalCode": "73162",
+      "source": "Sample Homes portal",
+      "sourceId": "seed-055",
+      "receivedAt": "2026-11-23T07:25:29.707Z"
+    },
+    "respondedAfterMinutes": 3.5
+  },
+  {
+    "lead": {
+      "channel": "web_form",
+      "intent": "invest",
+      "firstName": "Sawyer",
+      "lastName": "Mockridge 056",
+      "name": "Sawyer Mockridge 056",
+      "email": "sample.lead.056@example.com",
+      "phone": "+19185550155",
+      "postalCode": "73118",
+      "source": "Sample website form",
+      "sourceId": "seed-056",
+      "receivedAt": "2026-11-26T01:58:29.707Z"
+    },
+    "respondedAfterMinutes": 239.7
+  },
+  {
+    "lead": {
+      "channel": "portal",
+      "intent": "rent",
+      "firstName": "Morgan",
+      "lastName": "Samplestone 057",
+      "name": "Morgan Samplestone 057",
+      "email": "sample.lead.057@example.com",
+      "phone": "+15805550156",
+      "postalCode": "73099",
+      "source": "Sample Homes portal",
+      "sourceId": "seed-057",
+      "receivedAt": "2026-11-17T04:02:29.707Z"
+    },
+    "respondedAfterMinutes": 1.1
+  },
+  {
+    "lead": {
+      "channel": "web_form",
+      "intent": "buy",
+      "firstName": "Morgan",
+      "lastName": "Fakeman 058",
+      "name": "Morgan Fakeman 058",
+      "email": "sample.lead.058@example.com",
+      "phone": "+14055550157",
+      "postalCode": "73013",
+      "source": "Sample website form",
+      "sourceId": "seed-058",
+      "receivedAt": "2026-11-16T20:54:29.707Z"
+    },
+    "respondedAfterMinutes": 124
+  },
+  {
+    "lead": {
+      "channel": "call",
+      "intent": "sell",
+      "firstName": "Sawyer",
+      "lastName": "Exampleton 059",
+      "name": "Sawyer Exampleton 059",
+      "email": "sample.lead.059@example.com",
+      "phone": "+19185550158",
+      "postalCode": "73120",
+      "source": "Sample call tracking",
+      "sourceId": "seed-059",
+      "receivedAt": "2026-11-27T23:16:29.707Z"
+    },
+    "respondedAfterMinutes": 251.2
+  },
+  {
+    "lead": {
+      "channel": "web_form",
+      "intent": "rent",
+      "firstName": "Taylor",
+      "lastName": "Fakeman 060",
+      "name": "Taylor Fakeman 060",
+      "email": "sample.lead.060@example.com",
+      "phone": "+15805550159",
+      "postalCode": "73099",
+      "source": "Sample website form",
+      "sourceId": "seed-060",
+      "receivedAt": "2026-11-26T15:21:29.707Z"
+    },
+    "respondedAfterMinutes": 57.6
+  },
+  {
+    "lead": {
+      "channel": "web_form",
+      "intent": "buy",
+      "firstName": "Riley",
+      "lastName": "Fakeman 061",
+      "name": "Riley Fakeman 061",
+      "email": "sample.lead.061@example.com",
+      "phone": "+14055550160",
+      "postalCode": "73013",
+      "source": "Sample website form",
+      "sourceId": "seed-061",
+      "receivedAt": "2026-11-23T17:26:29.707Z"
+    },
+    "respondedAfterMinutes": 1.4
+  },
+  {
+    "lead": {
+      "channel": "web_form",
+      "intent": "sell",
+      "firstName": "Hayden",
+      "lastName": "Dummerfield 062",
+      "name": "Hayden Dummerfield 062",
+      "email": "sample.lead.062@example.com",
+      "phone": "+19185550161",
+      "postalCode": "73116",
+      "source": "Sample website form",
+      "sourceId": "seed-062",
+      "receivedAt": "2026-11-19T04:05:29.707Z"
+    },
+    "respondedAfterMinutes": 343.5
+  },
+  {
+    "lead": {
+      "channel": "portal",
+      "intent": "rent",
+      "firstName": "Parker",
+      "lastName": "Mockridge 063",
+      "name": "Parker Mockridge 063",
+      "email": "sample.lead.063@example.com",
+      "phone": "+15805550162",
+      "postalCode": "73142",
+      "source": "Sample Homes portal",
+      "sourceId": "seed-063",
+      "receivedAt": "2026-11-16T17:46:29.707Z"
+    },
+    "respondedAfterMinutes": 2.7
+  },
+  {
+    "lead": {
+      "channel": "portal",
+      "intent": "buy",
+      "firstName": "Jordan",
+      "lastName": "Fakeman 064",
+      "name": "Jordan Fakeman 064",
+      "email": "sample.lead.064@example.com",
+      "phone": "+14055550163",
+      "postalCode": "73118",
+      "source": "Sample Homes portal",
+      "sourceId": "seed-064",
+      "receivedAt": "2026-11-16T06:41:29.707Z"
+    },
+    "respondedAfterMinutes": 8.3
+  },
+  {
+    "lead": {
+      "channel": "web_form",
+      "intent": "rent",
+      "firstName": "Rowan",
+      "lastName": "Exampleton 065",
+      "name": "Rowan Exampleton 065",
+      "email": "sample.lead.065@example.com",
+      "phone": "+19185550164",
+      "postalCode": "73118",
+      "source": "Sample website form",
+      "sourceId": "seed-065",
+      "receivedAt": "2026-11-21T10:52:29.707Z"
+    },
+    "respondedAfterMinutes": 128.3
+  },
+  {
+    "lead": {
+      "channel": "web_form",
+      "intent": "sell",
+      "firstName": "Taylor",
+      "lastName": "Testwell 066",
+      "name": "Taylor Testwell 066",
+      "email": "sample.lead.066@example.com",
+      "phone": "+15805550165",
+      "postalCode": "73116",
+      "source": "Sample website form",
+      "sourceId": "seed-066",
+      "receivedAt": "2026-11-19T21:50:29.707Z"
+    },
+    "respondedAfterMinutes": 4.5
+  },
+  {
+    "lead": {
+      "channel": "web_form",
+      "intent": "sell",
+      "firstName": "Morgan",
+      "lastName": "Testwell 067",
+      "name": "Morgan Testwell 067",
+      "email": "sample.lead.067@example.com",
+      "phone": "+14055550166",
+      "postalCode": "73099",
+      "source": "Sample website form",
+      "sourceId": "seed-067",
+      "receivedAt": "2026-11-19T22:25:29.707Z"
+    },
+    "respondedAfterMinutes": 2.8
+  },
+  {
+    "lead": {
+      "channel": "portal",
+      "intent": "rent",
+      "firstName": "Sawyer",
+      "lastName": "Mockridge 068",
+      "name": "Sawyer Mockridge 068",
+      "email": "sample.lead.068@example.com",
+      "phone": "+19185550167",
+      "postalCode": "73120",
+      "source": "Sample Homes portal",
+      "sourceId": "seed-068",
+      "receivedAt": "2026-11-19T10:28:29.707Z"
+    },
+    "respondedAfterMinutes": 1.6
+  },
+  {
+    "lead": {
+      "channel": "web_form",
+      "intent": "unknown",
+      "firstName": "Parker",
+      "lastName": "Samplestone 069",
+      "name": "Parker Samplestone 069",
+      "email": "sample.lead.069@example.com",
+      "phone": "+15805550168",
+      "postalCode": "73112",
+      "source": "Sample website form",
+      "sourceId": "seed-069",
+      "receivedAt": "2026-11-23T00:26:29.707Z"
+    },
+    "respondedAfterMinutes": 3.2
+  },
+  {
+    "lead": {
+      "channel": "web_form",
+      "intent": "buy",
+      "firstName": "Sawyer",
+      "lastName": "Samplestone 070",
+      "name": "Sawyer Samplestone 070",
+      "email": "sample.lead.070@example.com",
+      "phone": "+14055550169",
+      "postalCode": "73118",
+      "source": "Sample website form",
+      "sourceId": "seed-070",
+      "receivedAt": "2026-11-22T20:23:29.707Z"
+    },
+    "respondedAfterMinutes": 1.2
+  },
+  {
+    "lead": {
+      "channel": "web_form",
+      "intent": "unknown",
+      "firstName": "Reese",
+      "lastName": "Dummerfield 071",
+      "name": "Reese Dummerfield 071",
+      "email": "sample.lead.071@example.com",
+      "phone": "+19185550170",
+      "postalCode": "73118",
+      "source": "Sample website form",
+      "sourceId": "seed-071",
+      "receivedAt": "2026-11-14T23:46:29.707Z"
+    },
+    "respondedAfterMinutes": 6.3
+  },
+  {
+    "lead": {
+      "channel": "portal",
+      "intent": "invest",
+      "firstName": "Skyler",
+      "lastName": "Demoson 072",
+      "name": "Skyler Demoson 072",
+      "email": "sample.lead.072@example.com",
+      "phone": "+15805550171",
+      "postalCode": "73099",
+      "source": "Sample Homes portal",
+      "sourceId": "seed-072",
+      "receivedAt": "2026-11-24T05:18:29.707Z"
+    },
+    "respondedAfterMinutes": 2
+  },
+  {
+    "lead": {
+      "channel": "portal",
+      "intent": "buy",
+      "firstName": "Reese",
+      "lastName": "Placeholder 073",
+      "name": "Reese Placeholder 073",
+      "email": "sample.lead.073@example.com",
+      "phone": "+14055550172",
+      "postalCode": "73118",
+      "source": "Sample Homes portal",
+      "sourceId": "seed-073",
+      "receivedAt": "2026-11-19T16:59:29.707Z"
+    },
+    "respondedAfterMinutes": 2.2
+  },
+  {
+    "lead": {
+      "channel": "portal",
+      "intent": "buy",
+      "firstName": "Taylor",
+      "lastName": "Mockridge 074",
+      "name": "Taylor Mockridge 074",
+      "email": "sample.lead.074@example.com",
+      "phone": "+19185550173",
+      "postalCode": "73118",
+      "source": "Sample Homes portal",
+      "sourceId": "seed-074",
+      "receivedAt": "2026-11-18T05:56:29.707Z"
+    },
+    "respondedAfterMinutes": 0.8
+  },
+  {
+    "lead": {
+      "channel": "web_form",
+      "intent": "rent",
+      "firstName": "Jordan",
+      "lastName": "Fakeman 075",
+      "name": "Jordan Fakeman 075",
+      "email": "sample.lead.075@example.com",
+      "phone": "+15805550174",
+      "postalCode": "73142",
+      "source": "Sample website form",
+      "sourceId": "seed-075",
+      "receivedAt": "2026-11-28T14:54:29.707Z"
+    },
+    "respondedAfterMinutes": 271.3
+  },
+  {
+    "lead": {
+      "channel": "portal",
+      "intent": "buy",
+      "firstName": "Quinn",
+      "lastName": "Placeholder 076",
+      "name": "Quinn Placeholder 076",
+      "email": "sample.lead.076@example.com",
+      "phone": "+14055550175",
+      "postalCode": "73013",
+      "source": "Sample Homes portal",
+      "sourceId": "seed-076",
+      "receivedAt": "2026-11-22T08:04:29.707Z"
+    },
+    "respondedAfterMinutes": 4.3
+  },
+  {
+    "lead": {
+      "channel": "referral",
+      "intent": "sell",
+      "firstName": "Devon",
+      "lastName": "Testwell 077",
+      "name": "Devon Testwell 077",
+      "email": "sample.lead.077@example.com",
+      "phone": "+19185550176",
+      "postalCode": "73099",
+      "source": "Sample referral",
+      "sourceId": "seed-077",
+      "receivedAt": "2026-11-19T03:35:29.707Z"
+    },
+    "respondedAfterMinutes": 1.6
+  },
+  {
+    "lead": {
+      "channel": "call",
+      "intent": "buy",
+      "firstName": "Taylor",
+      "lastName": "Samplestone 078",
+      "name": "Taylor Samplestone 078",
+      "email": "sample.lead.078@example.com",
+      "phone": "+15805550177",
+      "postalCode": "73142",
+      "source": "Sample call tracking",
+      "sourceId": "seed-078",
+      "receivedAt": "2026-11-17T21:16:29.707Z"
+    },
+    "respondedAfterMinutes": 12
+  },
+  {
+    "lead": {
+      "channel": "web_form",
+      "intent": "sell",
+      "firstName": "Devon",
+      "lastName": "Testwell 079",
+      "name": "Devon Testwell 079",
+      "email": "sample.lead.079@example.com",
+      "phone": "+14055550178",
+      "postalCode": "73118",
+      "source": "Sample website form",
+      "sourceId": "seed-079",
+      "receivedAt": "2026-11-28T06:11:29.707Z"
+    },
+    "respondedAfterMinutes": 72.8
+  },
+  {
+    "lead": {
+      "channel": "call",
+      "intent": "buy",
+      "firstName": "Skyler",
+      "lastName": "Fakeman 080",
+      "name": "Skyler Fakeman 080",
+      "email": "sample.lead.080@example.com",
+      "phone": "+19185550179",
+      "postalCode": "73118",
+      "source": "Sample call tracking",
+      "sourceId": "seed-080",
+      "receivedAt": "2026-11-16T18:23:29.707Z"
+    },
+    "respondedAfterMinutes": 54.1
+  },
+  {
+    "lead": {
+      "channel": "portal",
+      "intent": "unknown",
+      "firstName": "Devon",
+      "lastName": "Placeholder 081",
+      "name": "Devon Placeholder 081",
+      "email": "sample.lead.081@example.com",
+      "phone": "+15805550180",
+      "postalCode": "73162",
+      "source": "Sample Homes portal",
+      "sourceId": "seed-081",
+      "receivedAt": "2026-11-18T03:42:29.707Z"
+    },
+    "respondedAfterMinutes": 4
+  },
+  {
+    "lead": {
+      "channel": "web_form",
+      "intent": "rent",
+      "firstName": "Rowan",
+      "lastName": "Mockridge 082",
+      "name": "Rowan Mockridge 082",
+      "email": "sample.lead.082@example.com",
+      "phone": "+14055550181",
+      "postalCode": "73013",
+      "source": "Sample website form",
+      "sourceId": "seed-082",
+      "receivedAt": "2026-11-15T12:45:29.707Z"
+    },
+    "respondedAfterMinutes": 114.9
+  },
+  {
+    "lead": {
+      "channel": "web_form",
+      "intent": "sell",
+      "firstName": "Riley",
+      "lastName": "Fakeman 083",
+      "name": "Riley Fakeman 083",
+      "email": "sample.lead.083@example.com",
+      "phone": "+19185550182",
+      "postalCode": "73142",
+      "source": "Sample website form",
+      "sourceId": "seed-083",
+      "receivedAt": "2026-11-17T14:36:29.707Z"
+    },
+    "respondedAfterMinutes": 125.9
+  },
+  {
+    "lead": {
+      "channel": "call",
+      "intent": "buy",
+      "firstName": "Taylor",
+      "lastName": "Samplestone 084",
+      "name": "Taylor Samplestone 084",
+      "email": "sample.lead.084@example.com",
+      "phone": "+15805550183",
+      "postalCode": "73118",
+      "source": "Sample call tracking",
+      "sourceId": "seed-084",
+      "receivedAt": "2026-11-18T08:20:29.707Z"
+    },
+    "respondedAfterMinutes": 182.4
+  },
+  {
+    "lead": {
+      "channel": "web_form",
+      "intent": "rent",
+      "firstName": "Morgan",
+      "lastName": "Fakeman 085",
+      "name": "Morgan Fakeman 085",
+      "email": "sample.lead.085@example.com",
+      "phone": "+14055550184",
+      "postalCode": "73116",
+      "source": "Sample website form",
+      "sourceId": "seed-085",
+      "receivedAt": "2026-11-23T21:21:29.707Z"
+    },
+    "respondedAfterMinutes": 3.9
+  },
+  {
+    "lead": {
+      "channel": "call",
+      "intent": "buy",
+      "firstName": "Devon",
+      "lastName": "Exampleton 086",
+      "name": "Devon Exampleton 086",
+      "email": "sample.lead.086@example.com",
+      "phone": "+19185550185",
+      "postalCode": "73120",
+      "source": "Sample call tracking",
+      "sourceId": "seed-086",
+      "receivedAt": "2026-11-24T15:31:29.707Z"
+    },
+    "respondedAfterMinutes": 4.1
+  },
+  {
+    "lead": {
+      "channel": "call",
+      "intent": "unknown",
+      "firstName": "Taylor",
+      "lastName": "Demoson 087",
+      "name": "Taylor Demoson 087",
+      "email": "sample.lead.087@example.com",
+      "phone": "+15805550186",
+      "postalCode": "73120",
+      "source": "Sample call tracking",
+      "sourceId": "seed-087",
+      "receivedAt": "2026-11-20T22:07:29.707Z"
+    },
+    "respondedAfterMinutes": 0.6
+  },
+  {
+    "lead": {
+      "channel": "call",
+      "intent": "rent",
+      "firstName": "Jordan",
+      "lastName": "Placeholder 088",
+      "name": "Jordan Placeholder 088",
+      "email": "sample.lead.088@example.com",
+      "phone": "+14055550187",
+      "postalCode": "73142",
+      "source": "Sample call tracking",
+      "sourceId": "seed-088",
+      "receivedAt": "2026-11-28T09:20:29.707Z"
+    },
+    "respondedAfterMinutes": 4.1
+  },
+  {
+    "lead": {
+      "channel": "web_form",
+      "intent": "buy",
+      "firstName": "Jordan",
+      "lastName": "Demoson 089",
+      "name": "Jordan Demoson 089",
+      "email": "sample.lead.089@example.com",
+      "phone": "+19185550188",
+      "postalCode": "73099",
+      "source": "Sample website form",
+      "sourceId": "seed-089",
+      "receivedAt": "2026-11-24T19:01:29.707Z"
+    },
+    "respondedAfterMinutes": 2.5
+  },
+  {
+    "lead": {
+      "channel": "portal",
+      "intent": "sell",
+      "firstName": "Devon",
+      "lastName": "Exampleton 090",
+      "name": "Devon Exampleton 090",
+      "email": "sample.lead.090@example.com",
+      "phone": "+15805550189",
+      "postalCode": "73013",
+      "source": "Sample Homes portal",
+      "sourceId": "seed-090",
+      "receivedAt": "2026-11-19T12:12:29.707Z"
+    },
+    "respondedAfterMinutes": 4.2
+  },
+  {
+    "lead": {
+      "channel": "portal",
+      "intent": "rent",
+      "firstName": "Parker",
+      "lastName": "Demoson 091",
+      "name": "Parker Demoson 091",
+      "email": "sample.lead.091@example.com",
+      "phone": "+14055550190",
+      "postalCode": "73013",
+      "source": "Sample Homes portal",
+      "sourceId": "seed-091",
+      "receivedAt": "2026-11-19T20:48:29.707Z"
+    },
+    "respondedAfterMinutes": 3.7
+  },
+  {
+    "lead": {
+      "channel": "web_form",
+      "intent": "buy",
+      "firstName": "Riley",
+      "lastName": "Fakeman 092",
+      "name": "Riley Fakeman 092",
+      "email": "sample.lead.092@example.com",
+      "phone": "+19185550191",
+      "postalCode": "73112",
+      "source": "Sample website form",
+      "sourceId": "seed-092",
+      "receivedAt": "2026-11-21T04:41:29.707Z"
+    },
+    "respondedAfterMinutes": 2.7
+  },
+  {
+    "lead": {
+      "channel": "portal",
+      "intent": "buy",
+      "firstName": "Devon",
+      "lastName": "Demoson 093",
+      "name": "Devon Demoson 093",
+      "email": "sample.lead.093@example.com",
+      "phone": "+15805550192",
+      "postalCode": "73162",
+      "source": "Sample Homes portal",
+      "sourceId": "seed-093",
+      "receivedAt": "2026-11-28T21:30:29.707Z"
+    },
+    "respondedAfterMinutes": 1
+  },
+  {
+    "lead": {
+      "channel": "referral",
+      "intent": "sell",
+      "firstName": "Morgan",
+      "lastName": "Exampleton 094",
+      "name": "Morgan Exampleton 094",
+      "email": "sample.lead.094@example.com",
+      "phone": "+14055550193",
+      "postalCode": "73116",
+      "source": "Sample referral",
+      "sourceId": "seed-094",
+      "receivedAt": "2026-11-28T21:40:29.707Z"
+    },
+    "respondedAfterMinutes": null
+  },
+  {
+    "lead": {
+      "channel": "portal",
+      "intent": "unknown",
+      "firstName": "Morgan",
+      "lastName": "Dummerfield 095",
+      "name": "Morgan Dummerfield 095",
+      "email": "sample.lead.095@example.com",
+      "phone": "+19185550194",
+      "postalCode": "73099",
+      "source": "Sample Homes portal",
+      "sourceId": "seed-095",
+      "receivedAt": "2026-11-28T21:38:29.707Z"
+    },
+    "respondedAfterMinutes": 4
+  },
+  {
+    "lead": {
+      "channel": "portal",
+      "intent": "unknown",
+      "firstName": "Jordan",
+      "lastName": "Placeholder 096",
+      "name": "Jordan Placeholder 096",
+      "email": "sample.lead.096@example.com",
+      "phone": "+15805550195",
+      "postalCode": "73162",
+      "source": "Sample Homes portal",
+      "sourceId": "seed-096",
+      "receivedAt": "2026-11-28T21:58:29.707Z"
+    },
+    "respondedAfterMinutes": null
+  },
+  {
+    "lead": {
+      "channel": "portal",
+      "intent": "buy",
+      "firstName": "Skyler",
+      "lastName": "Fakeman 097",
+      "name": "Skyler Fakeman 097",
+      "email": "sample.lead.097@example.com",
+      "phone": "+14055550196",
+      "postalCode": "73120",
+      "source": "Sample Homes portal",
+      "sourceId": "seed-097",
+      "receivedAt": "2026-11-28T21:44:29.707Z"
+    },
+    "respondedAfterMinutes": 4
+  },
+  {
+    "lead": {
+      "channel": "web_form",
+      "intent": "buy",
+      "firstName": "Devon",
+      "lastName": "Placeholder 098",
+      "name": "Devon Placeholder 098",
+      "email": "sample.lead.098@example.com",
+      "phone": "+19185550197",
+      "postalCode": "73142",
+      "source": "Sample website form",
+      "sourceId": "seed-098",
+      "receivedAt": "2026-11-28T21:43:29.707Z"
+    },
+    "respondedAfterMinutes": null
+  },
+  {
+    "lead": {
+      "channel": "portal",
+      "intent": "rent",
+      "firstName": "Riley",
+      "lastName": "Testwell 099",
+      "name": "Riley Testwell 099",
+      "email": "sample.lead.099@example.com",
+      "phone": "+15805550198",
+      "postalCode": "73120",
+      "source": "Sample Homes portal",
+      "sourceId": "seed-099",
+      "receivedAt": "2026-11-28T22:10:29.707Z"
+    },
+    "respondedAfterMinutes": 4
+  },
+  {
+    "lead": {
+      "channel": "portal",
+      "intent": "buy",
+      "firstName": "Hayden",
+      "lastName": "Mockridge 100",
+      "name": "Hayden Mockridge 100",
+      "email": "sample.lead.100@example.com",
+      "phone": "+14055550199",
+      "postalCode": "73112",
+      "source": "Sample Homes portal",
+      "sourceId": "seed-100",
+      "receivedAt": "2026-11-28T22:10:29.707Z"
+    },
+    "respondedAfterMinutes": 4
+  }
+]

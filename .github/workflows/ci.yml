@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm run test:coverage
+      - name: Seed plan (dry run, no network)
+        run: npm run seed
+      - name: Worker builds for Cloudflare
+        run: npx --yes wrangler@4 deploy --dry-run --outdir /tmp/stl-dist --config apps/worker/wrangler.toml

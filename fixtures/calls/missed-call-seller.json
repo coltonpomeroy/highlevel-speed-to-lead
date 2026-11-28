@@ -1,0 +1,11 @@
+{
+  "call_id": "fixture-call-0001",
+  "caller_number": "(405) 555-0163",
+  "caller_name": "quinn samplestone",
+  "caller_zip": "73118",
+  "tracking_label": "Sample call tracking",
+  "campaign": "Sell Your Home Fast (sample campaign)",
+  "started_at": "2026-11-28T16:20:00.000Z",
+  "duration_seconds": 0,
+  "status": "missed"
+}
