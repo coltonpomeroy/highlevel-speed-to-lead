@@ -6,6 +6,8 @@
  *   npm run seed -- --generate        write fixtures/seed-leads.json
  *   npm run seed -- --ensure-fields   create the STL custom fields (needs env, see docs/setup.md)
  *   npm run seed -- --apply           load the fictional leads
+ *   npm run seed -- --cleanup         list contacts tagged sample-data (dry run)
+ *   npm run seed -- --cleanup --yes   delete them
  */
 import { writeFileSync } from "node:fs";
 import {
@@ -16,6 +18,7 @@ import {
   type Agent,
   type CoreDeps,
   type RoutingRule,
+  cleanupSampleData,
   DEFAULT_SETTINGS,
 } from "@sooner/core";
 import agents from "../../../config/agents.json" with { type: "json" };
@@ -40,7 +43,7 @@ if (args.has("--generate")) {
   console.log("Wrote fixtures/seed-leads.json");
 }
 
-if (args.has("--ensure-fields") || args.has("--apply")) {
+if (args.has("--ensure-fields") || args.has("--apply") || args.has("--cleanup")) {
   try {
     process.loadEnvFile?.();
   } catch {
@@ -58,6 +61,14 @@ if (args.has("--ensure-fields") || args.has("--apply")) {
       created.length ? `Created fields: ${created.join(", ")}` : "All STL custom fields already exist.",
     );
   }
+  if (args.has("--cleanup")) {
+    const report = await cleanupSampleData(client, config.sampleTag, { dryRun: !args.has("--yes") });
+    console.log(report);
+    if (report.dryRun)
+      console.log(
+        `Dry run. Add --yes to delete these ${report.found} contacts tagged "${config.sampleTag}".`,
+      );
+  }
   if (args.has("--apply")) {
     const deps: CoreDeps = {
       ghl: client,
@@ -71,5 +82,5 @@ if (args.has("--ensure-fields") || args.has("--apply")) {
     console.log(await applySeed(deps, seed));
   }
 } else if (!args.has("--generate")) {
-  console.log("Dry run. Use --generate, --ensure-fields or --apply.");
+  console.log("Dry run. Use --generate, --ensure-fields, --apply or --cleanup.");
 }

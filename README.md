@@ -20,11 +20,11 @@ Built by [Sooner Tech Solutions](https://soonertechsolutions.com), Oklahoma City
 
 ## Verification status (read this first)
 
-- **Verified:** 128 automated tests pass against a stateful in memory fake of the HighLevel API,
+- **Verified:** 155 automated tests pass against a stateful in memory fake of the HighLevel API,
   including a 200 lead bulk test. Typecheck, lint, format and a Cloudflare bundle check pass in CI.
 - **Not yet verified:** a run against a live HighLevel sub-account. Request shapes follow the public
   API docs, and a few are marked unverified in [docs/architecture.md](docs/architecture.md)
-  (tag removal, `assignedTo` on update, custom field creation). Screenshots are added after that run.
+  (tag removal, `assignedTo` on update, custom field creation, contact delete, and whether contact search returns custom fields). The one screenshot so far shows the dashboard on sample data. The Worker was also run locally under `wrangler dev` (workerd) with no HighLevel connection to check the sample dashboard renders.
 - **Safety:** the HighLevel client refuses to start unless the location is on an allow list, and it
   refuses any location on a block list. Seed writes need an explicit allow list. See
   [Never point this at a live account](#never-point-this-at-a-live-account).
@@ -60,6 +60,8 @@ flowchart LR
   HL -- OutboundMessage webhook --> W[Worker: webhook]
   W --> S[Stamp first response]
   S --> HL
+  HL -- tag search, read only --> D[Worker: /api/metrics]
+  D --> UI[Dashboard page]
   CR[Cron every 5 min] --> E[Escalate stale leads]
   E --> HL
 ```
@@ -71,8 +73,8 @@ More detail in [docs/architecture.md](docs/architecture.md).
 ```
 .
 ├── apps/
-│   ├── worker/          Cloudflare Worker: routes, signature check, cron, wrangler.toml
-│   └── seed/            Fictional lead generator and loader (dry run by default)
+│   ├── worker/          Cloudflare Worker: routes, dashboard page, signature check, cron, wrangler.toml
+│   └── seed/            Seed CLI: load and clean up fictional leads (dry run by default)
 ├── packages/
 │   └── core/            Everything with logic
 │       ├── src/ghl/     HighLevel client, rate limiter, API interface
@@ -106,7 +108,7 @@ Full steps are in [docs/setup.md](docs/setup.md). The short version:
 cp .env.example .env              # fill in the demo token and location id
 npm run seed -- --ensure-fields   # creates the nine STL custom fields
 npm run seed -- --apply           # loads the fictional leads
-npm run dev                       # local Worker
+npm run dev                       # local Worker, then open http://localhost:8787/dashboard
 ```
 
 ## Configure
@@ -131,7 +133,7 @@ HighLevel's contact owner is not set.
 ## Tests
 
 ```bash
-npm test              # 128 tests, about half a second
+npm test              # 155 tests, about half a second
 npm run test:coverage
 npm run typecheck && npm run lint && npm run format:check
 ```
@@ -140,7 +142,13 @@ What is covered: normalization of every channel, transitive dedupe, routing rule
 fairness over 200 parallel and 200 sequential leads, the full pipeline (new, repeat, returning,
 unassigned, fallback), first response stamping, escalation (including task failure rollback and
 paging past 100 leads), webhook signatures with a real Ed25519 key pair, rate limit handling, the
-location guard, and the seed data.
+location guard, the dashboard data and routes (including a check that the sample dashboard matches what the real pipeline produces for the same leads), the dashboard page's security headers, cleanup, and the seed data.
+
+## Screenshots
+
+The dashboard on fictional sample data (`/dashboard`, no HighLevel connection):
+
+![Lead response dashboard on sample data](docs/screenshots/dashboard-sample.png)
 
 ## Never point this at a live account
 
@@ -156,7 +164,8 @@ The safeguards are in code, not only in this README:
 
 - Round robin state in KV is read then written, so two simultaneous leads can occasionally pick the
   same agent. In memory it is exact. A Durable Object would make it exact in production.
-- The seed loader does not delete. Removing sample data means filtering by the `sample-data` tag.
+- The live dashboard reads up to 2,000 tracked leads per tag, and makes one extra call per contact if HighLevel's search does not return custom fields. That is fine for a demo and would need a cache for a large account.
+- Cleanup deletes contacts. It only touches contacts that still carry the sample tag, and it needs the same allow list as seeding, but run it as a dry run first.
 - HighLevel does not send a `Retry-After` header, so a 429 waits the documented 10 second window.
 
 ## Want this in your brokerage?

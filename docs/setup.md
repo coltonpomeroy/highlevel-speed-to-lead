@@ -40,7 +40,16 @@ To make assignment visible, add each demo user's HighLevel user id to `config/ag
 (`GET /users/search` lists them). Without ids, leads are routed and tracked but the contact owner stays
 empty.
 
-## 5. Deploy the Worker
+## 5. See the dashboard
+
+```bash
+npm run dev
+```
+
+Open `http://localhost:8787/dashboard`. "Sample data" works with no HighLevel connection. Switch to
+"Live" and enter your `INGEST_KEY` to read the demo sub-account (or set `DASHBOARD_PUBLIC=true`).
+
+## 6. Deploy the Worker
 
 ```bash
 cd apps/worker
@@ -58,5 +67,12 @@ For durable round robin, create a KV namespace and uncomment the `ROTATION` bind
 
 ## Cleaning up
 
-Every contact the service creates carries the `sample-data` tag. Filter by it in HighLevel to bulk
-delete, or delete the whole sandbox.
+Every contact the service creates carries the `sample-data` tag.
+
+```bash
+npm run seed -- --cleanup          # dry run: counts contacts tagged sample-data
+npm run seed -- --cleanup --yes    # deletes them
+```
+
+Cleanup needs `GHL_ALLOWED_LOCATION_IDS`, re reads each contact and only deletes it if the tag is still
+present. You can also delete the whole sandbox.

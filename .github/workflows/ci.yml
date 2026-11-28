@@ -22,4 +22,4 @@ jobs:
       - name: Seed plan (dry run, no network)
         run: npm run seed
       - name: Worker builds for Cloudflare
-        run: npx --yes wrangler@4 deploy --dry-run --outdir /tmp/stl-dist --config apps/worker/wrangler.toml
+        run: npm run deploy:dry-run

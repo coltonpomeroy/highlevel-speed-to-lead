@@ -42,6 +42,23 @@ export function loadSettings(env: Env): SpeedSettings {
   };
 }
 
+/** Settings, rules and agents. Needs no HighLevel credentials, so the sample dashboard can use it. */
+export function loadStaticConfig(env: Env): {
+  settings: SpeedSettings;
+  rules: RoutingRule[];
+  agents: Agent[];
+} {
+  return {
+    settings: loadSettings(env),
+    rules: parseJson<RoutingRule[]>(
+      env.ROUTING_RULES_JSON,
+      rulesDefault as RoutingRule[],
+      "ROUTING_RULES_JSON",
+    ),
+    agents: parseJson<Agent[]>(env.AGENTS_JSON, agentsDefault as Agent[], "AGENTS_JSON"),
+  };
+}
+
 /** Builds service dependencies. `ghl` can be injected so tests never touch the network. */
 export function buildDeps(
   env: Env,
@@ -53,13 +70,7 @@ export function buildDeps(
     overrides.store ?? (env.ROTATION ? new KvRotationStore(env.ROTATION) : memoryStore);
   return {
     ghl,
-    settings: loadSettings(env),
-    rules: parseJson<RoutingRule[]>(
-      env.ROUTING_RULES_JSON,
-      rulesDefault as RoutingRule[],
-      "ROUTING_RULES_JSON",
-    ),
-    agents: parseJson<Agent[]>(env.AGENTS_JSON, agentsDefault as Agent[], "AGENTS_JSON"),
+    ...loadStaticConfig(env),
     rotation: new RoundRobin(store),
     now: overrides.now ?? (() => new Date()),
     sampleTag: config.sampleTag,

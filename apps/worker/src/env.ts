@@ -18,6 +18,8 @@ export interface Env {
   GHL_WEBHOOK_PUBLIC_KEY?: string;
   ALLOW_UNSIGNED_WEBHOOKS?: string;
   RESPONSE_REQUIRE_USER_ID?: string;
+  // Dashboard: set to "true" to let anyone read /api/metrics without the ingest key (aggregates only).
+  DASHBOARD_PUBLIC?: string;
   // Tuning
   ESCALATION_MINUTES?: string;
   FAST_RESPONSE_MINUTES?: string;

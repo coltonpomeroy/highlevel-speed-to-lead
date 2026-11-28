@@ -127,6 +127,11 @@ export class FakeGhl implements GhlApi {
     };
   }
 
+  async deleteContact(id: string): Promise<void> {
+    this.enter("deleteContact");
+    if (!this.contacts.delete(id)) throw new Error(`contact ${id} not found`);
+  }
+
   async createTask(contactId: string, task: TaskInput): Promise<void> {
     this.enter("createTask");
     this.tasks.push({ contactId, ...task });

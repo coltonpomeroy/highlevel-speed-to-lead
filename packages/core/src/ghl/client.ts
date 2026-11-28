@@ -173,6 +173,10 @@ export class GhlClient implements GhlApi {
     await this.request("PUT", `/contacts/${encodeURIComponent(id)}`, { body: pruned(input as Json) });
   }
 
+  async deleteContact(id: string): Promise<void> {
+    await this.request("DELETE", `/contacts/${encodeURIComponent(id)}`, {});
+  }
+
   async addTags(id: string, tags: string[]): Promise<void> {
     if (tags.length === 0) return;
     await this.request("POST", `/contacts/${encodeURIComponent(id)}/tags`, { body: { tags } });

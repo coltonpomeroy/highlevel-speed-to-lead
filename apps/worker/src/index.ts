@@ -2,6 +2,9 @@ import {
   ConfigError,
   LocationGuardError,
   ValidationError,
+  buildDashboard,
+  buildSampleDashboard,
+  clampDays,
   fromCallTracking,
   fromWebForm,
   handleGhlWebhook,
@@ -13,7 +16,8 @@ import {
   type JsonObject,
   type NormalizedLead,
 } from "@sooner/core";
-import { buildDeps } from "./deps.ts";
+import { dashboardHtml } from "./dashboard-ui.ts";
+import { buildDeps, loadStaticConfig } from "./deps.ts";
 import type { Env, ExecutionContextLike } from "./env.ts";
 import { safeEqual, verifyGhlSignature } from "./signature.ts";
 
@@ -125,6 +129,41 @@ async function webhook(
   return json({ ok: true });
 }
 
+function dashboardPage(): Response {
+  const nonce = crypto.randomUUID().replaceAll("-", "");
+  return new Response(dashboardHtml(nonce), {
+    headers: {
+      "content-type": "text/html; charset=utf-8",
+      "cache-control": "no-store",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "no-referrer",
+      "content-security-policy": `default-src 'none'; style-src 'unsafe-inline'; script-src 'nonce-${nonce}'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`,
+    },
+  });
+}
+
+/** Read only metrics. Sample data needs no key. Live data needs the ingest key unless DASHBOARD_PUBLIC is "true". */
+async function metrics(
+  request: Request,
+  env: Env,
+  url: URL,
+  sample: boolean,
+  options: HandlerOptions,
+): Promise<Response> {
+  if (request.method !== "GET") return json({ ok: false, error: "Use GET." }, 405, { Allow: "GET" });
+  const days = clampDays(url.searchParams.get("days"));
+  if (sample) {
+    const now = options.deps?.now() ?? new Date();
+    const config = options.deps ?? loadStaticConfig(env);
+    return json(await buildSampleDashboard(config, now, days));
+  }
+  if (env.DASHBOARD_PUBLIC !== "true" && !authorized(request, env, false)) {
+    return json({ ok: false, error: "Unauthorized." }, 401);
+  }
+  const deps = options.deps ?? buildDeps(env);
+  return json(await buildDashboard(deps, days));
+}
+
 export async function handleRequest(
   request: Request,
   env: Env,
@@ -134,6 +173,13 @@ export async function handleRequest(
   const url = new URL(request.url);
   try {
     if (url.pathname === "/health") return json({ ok: true, service: "highlevel-speed-to-lead" });
+    if (url.pathname === "/dashboard" || url.pathname === "/") {
+      return request.method === "GET"
+        ? dashboardPage()
+        : json({ ok: false, error: "Use GET." }, 405, { Allow: "GET" });
+    }
+    if (url.pathname === "/api/metrics/sample") return await metrics(request, env, url, true, options);
+    if (url.pathname === "/api/metrics") return await metrics(request, env, url, false, options);
     const deps = options.deps ?? buildDeps(env);
     switch (url.pathname) {
       case "/ingest/form":

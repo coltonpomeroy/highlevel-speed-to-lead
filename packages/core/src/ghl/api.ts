@@ -59,5 +59,6 @@ export interface GhlApi {
   removeTags(id: string, tags: string[]): Promise<void>;
   searchContacts(input: SearchContactsInput): Promise<SearchContactsResult>;
   createTask(contactId: string, task: TaskInput): Promise<void>;
+  deleteContact(id: string): Promise<void>;
   getFieldMap(): Promise<FieldMap>;
 }

@@ -74,6 +74,12 @@ describe("GhlClient requests", () => {
     expect(calls[3]!.body).toMatchObject({ completed: false, assignedTo: "u1" });
   });
 
+  it("deletes a contact by id", async () => {
+    const { client, calls } = setup([ok({ succeded: true })]);
+    await client.deleteContact("c 1");
+    expect(`${calls[0]!.method} ${calls[0]!.url.pathname}`).toBe("DELETE /contacts/c%201");
+  });
+
   it("skips tag calls with nothing to do", async () => {
     const { client, calls } = setup([]);
     await client.addTags("c1", []);

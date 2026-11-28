@@ -29,6 +29,18 @@ HighLevel is the source of truth. The service keeps almost nothing:
 4. The cron calls `runEscalation`. It tags first and creates the task second, and removes the tag if
    the task fails, so a failed run retries on the next tick and a successful one never duplicates.
 
+## Dashboard
+
+`GET /api/metrics?days=N` runs two tag searches (`st-waiting`, `st-answered`), reads each contact's
+STL custom fields, keeps leads inside the window, and passes them to `computeMetrics`. It never
+writes. `GET /api/metrics/sample` builds the same payload from the fictional seed: leads go through
+the real routing rules and round robin in memory, so no HighLevel account is needed. `/dashboard` is
+one HTML page with inline script, served with a per request nonce and `default-src 'none'`. Lead
+data is written to the page with `textContent` only.
+
+Live metrics need the ingest key unless `DASHBOARD_PUBLIC` is `true`. The payload holds aggregates
+and contact ids, no names, emails or phone numbers.
+
 ## HighLevel endpoints used
 
 | Call                                          | Status                                                                  |

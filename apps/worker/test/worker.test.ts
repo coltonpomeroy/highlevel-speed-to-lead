@@ -312,3 +312,97 @@ describe("scheduled", () => {
     spy.mockRestore();
   });
 });
+
+describe("dashboard", () => {
+  const get = (path: string, headers: Record<string, string> = {}) =>
+    new Request(`https://stl.example.com${path}`, { headers });
+
+  it("serves the page with a strict content security policy and no inline handlers", async () => {
+    const res = await handleRequest(get("/dashboard"), {});
+    expect(res.status).toBe(200);
+    expect(res.headers.get("content-type")).toContain("text/html");
+    const csp = res.headers.get("content-security-policy")!;
+    const nonce = /script-src 'nonce-([a-f0-9]+)'/.exec(csp)![1]!;
+    const html = await res.text();
+    expect(html).toContain(`<script nonce="${nonce}">`);
+    expect(csp).toContain("default-src 'none'");
+    expect(html).not.toMatch(/\son[a-z]+=/);
+    expect(html).not.toContain("innerHTML");
+    expect(html).toContain("fictional");
+  });
+
+  it("uses a fresh nonce per response", async () => {
+    const a = (await handleRequest(get("/dashboard"), {})).headers.get("content-security-policy");
+    const b = (await handleRequest(get("/dashboard"), {})).headers.get("content-security-policy");
+    expect(a).not.toBe(b);
+  });
+
+  it("serves sample metrics without credentials and without touching HighLevel", async () => {
+    const { deps, ghl } = makeHarness();
+    const res = await handleRequest(get("/api/metrics/sample?days=7"), {}, undefined, { deps });
+    expect(res.status).toBe(200);
+    const body = (await res.json()) as { source: string; windowDays: number; metrics: { total: number } };
+    expect(body).toMatchObject({ source: "sample", windowDays: 7 });
+    expect(body.metrics.total).toBeGreaterThan(0);
+    expect(ghl.calls).toEqual([]);
+  });
+
+  it("works for the sample route even when HighLevel is not configured", async () => {
+    const res = await handleRequest(get("/api/metrics/sample"), {});
+    expect(res.status).toBe(200);
+  });
+
+  it("requires the key for live metrics", async () => {
+    const { deps } = makeHarness();
+    expect((await handleRequest(get("/api/metrics"), baseEnv, undefined, { deps })).status).toBe(401);
+    expect(
+      (
+        await handleRequest(get("/api/metrics", { authorization: "Bearer wrong" }), baseEnv, undefined, {
+          deps,
+        })
+      ).status,
+    ).toBe(401);
+  });
+
+  it("returns live metrics with the key", async () => {
+    const h = makeHarness();
+    await handleRequest(
+      post("/ingest/form", fixture("forms/buyer-luxury.json"), authed),
+      baseEnv,
+      undefined,
+      { deps: h.deps },
+    );
+    const res = await handleRequest(get("/api/metrics", authed), baseEnv, undefined, { deps: h.deps });
+    expect(res.status).toBe(200);
+    const body = (await res.json()) as { source: string; metrics: { total: number } };
+    expect(body).toMatchObject({ source: "highlevel", metrics: { total: 1 } });
+  });
+
+  it("allows keyless live reads only when DASHBOARD_PUBLIC is true", async () => {
+    const { deps } = makeHarness();
+    const res = await handleRequest(
+      get("/api/metrics"),
+      { ...baseEnv, DASHBOARD_PUBLIC: "true" },
+      undefined,
+      { deps },
+    );
+    expect(res.status).toBe(200);
+  });
+
+  it("rejects non GET and reports misconfiguration as 503", async () => {
+    expect((await handleRequest(post("/api/metrics", "{}", authed), baseEnv)).status).toBe(405);
+    const spy = vi.spyOn(console, "log").mockImplementation(() => undefined);
+    const res = await handleRequest(get("/api/metrics", authed), { INGEST_KEY: "ingest_test" });
+    expect(res.status).toBe(503);
+    spy.mockRestore();
+  });
+
+  it("maps a HighLevel outage during a live read to 502", async () => {
+    const { deps, ghl } = makeHarness();
+    ghl.failNext("getFieldMap");
+    const spy = vi.spyOn(console, "log").mockImplementation(() => undefined);
+    const res = await handleRequest(get("/api/metrics", authed), baseEnv, undefined, { deps });
+    expect(res.status).toBe(502);
+    spy.mockRestore();
+  });
+});
