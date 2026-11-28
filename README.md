@@ -20,11 +20,15 @@ Built by [Sooner Tech Solutions](https://soonertechsolutions.com), Oklahoma City
 
 ## Verification status (read this first)
 
-- **Verified:** 155 automated tests pass against a stateful in memory fake of the HighLevel API,
-  including a 200 lead bulk test. Typecheck, lint, format and a Cloudflare bundle check pass in CI.
-- **Not yet verified:** a run against a live HighLevel sub-account. Request shapes follow the public
-  API docs, and a few are marked unverified in [docs/architecture.md](docs/architecture.md)
-  (tag removal, `assignedTo` on update, custom field creation, contact delete, and whether contact search returns custom fields). The one screenshot so far shows the dashboard on sample data. The Worker was also run locally under `wrangler dev` (workerd) with no HighLevel connection to check the sample dashboard renders.
+- **Verified in automated tests:** 165 tests pass against a stateful in memory fake of the HighLevel API,
+  including a 200 lead bulk test. Typecheck, lint, format and a Cloudflare dry run pass in CI.
+- **Verified live (2026-11-28):** the service ran against a free HighLevel developer sandbox that holds
+  only fictional data. Custom field creation, field updates and clearing, tag add and remove, contact
+  search, contact delete, the three ingest routes, the dashboard API and `--cleanup --yes` all worked.
+  Several request shapes differed from the docs or from my assumptions, and the code was changed to match.
+  Details are in [docs/live-verification.md](docs/live-verification.md).
+- **Still not verified:** assigning a contact to a real user (the sandbox has none), and HighLevel's own
+  webhook payloads (signature checks use a local key pair).
 - **Safety:** the HighLevel client refuses to start unless the location is on an allow list, and it
   refuses any location on a block list. Seed writes need an explicit allow list. See
   [Never point this at a live account](#never-point-this-at-a-live-account).
@@ -133,7 +137,7 @@ HighLevel's contact owner is not set.
 ## Tests
 
 ```bash
-npm test              # 155 tests, about half a second
+npm test              # 165 tests, about half a second
 npm run test:coverage
 npm run typecheck && npm run lint && npm run format:check
 ```
@@ -150,6 +154,10 @@ The dashboard on fictional sample data (`/dashboard`, no HighLevel connection):
 
 ![Lead response dashboard on sample data](docs/screenshots/dashboard-sample.png)
 
+The same dashboard in Live mode, reading the free HighLevel sandbox (fictional contacts only):
+
+![Lead response dashboard reading a HighLevel sandbox](docs/screenshots/dashboard-live.png)
+
 ## Never point this at a live account
 
 The safeguards are in code, not only in this README:
@@ -164,7 +172,8 @@ The safeguards are in code, not only in this README:
 
 - Round robin state in KV is read then written, so two simultaneous leads can occasionally pick the
   same agent. In memory it is exact. A Durable Object would make it exact in production.
-- The live dashboard reads up to 2,000 tracked leads per tag, and makes one extra call per contact if HighLevel's search does not return custom fields. That is fine for a demo and would need a cache for a large account.
+- HighLevel's contact search lags behind writes by several seconds (seen live), so the dashboard can briefly show a lead as waiting right after it was answered. Escalation confirms on the contact itself before it acts. The dashboard reads up to 2,000 tracked leads per tag, which is fine for a demo and would need a cache for a large account.
+- The sandbox allows 25 requests per 10 seconds and 10,000 per day. The client throttles itself from the response headers, so loading the 100 lead seed takes about 7 minutes.
 - Cleanup deletes contacts. It only touches contacts that still carry the sample tag, and it needs the same allow list as seeding, but run it as a dry run first.
 - HighLevel does not send a `Retry-After` header, so a 429 waits the documented 10 second window.
 

@@ -121,6 +121,14 @@ describe("GhlClient requests", () => {
     expect(calls[0]!.url.searchParams.get("locationId")).toBe("demoLoc1");
   });
 
+  it("lists users with GET /users/ when there is no company id (/users/search needs one, confirmed live)", async () => {
+    const { client, calls } = setup([ok({ users: [] })]);
+    expect(await client.searchUsers()).toEqual([]);
+    expect(calls[0]!.url.pathname).toBe("/users/");
+    expect(calls[0]!.url.searchParams.get("locationId")).toBe("demoLoc1");
+    expect(calls[0]!.url.searchParams.has("companyId")).toBe(false);
+  });
+
   it("throws a typed error with the status for other failures", async () => {
     const { client } = setup([new Response("nope", { status: 422 })]);
     await expect(client.getContact("c1")).rejects.toMatchObject({ name: "GhlApiError", status: 422 });
@@ -186,11 +194,26 @@ describe("rate limits and retries", () => {
     expect(sleeps).toHaveLength(0);
   });
 
+  it("retries a timeout on a safe write but reports it on a task create", async () => {
+    const abort = Object.assign(new Error("This operation was aborted"), { name: "AbortError" });
+    const a = setup([abort, ok({ contact: { id: "c1", tags: [], customFields: [] }, new: true })]);
+    expect((await a.client.upsertContact({ email: "a@example.com" })).contact.id).toBe("c1");
+    const b = setup([abort]);
+    await expect(
+      b.client.createTask("c1", { title: "t", dueDate: "2026-11-28T00:00:00.000Z" }),
+    ).rejects.toMatchObject({
+      name: "GhlApiError",
+      status: 0,
+    });
+  });
+
   it("retries a 503 on an idempotent read but not on a plain write", async () => {
     const a = setup([new Response("x", { status: 503 }), ok({ contact: { id: "c1" } })]);
     expect((await a.client.getContact("c1")).id).toBe("c1");
     const b = setup([new Response("x", { status: 503 })]);
-    await expect(b.client.addTags("c1", ["t"])).rejects.toBeInstanceOf(GhlApiError);
+    await expect(
+      b.client.createTask("c1", { title: "t", dueDate: "2026-11-28T00:00:00.000Z" }),
+    ).rejects.toBeInstanceOf(GhlApiError);
   });
 });
 

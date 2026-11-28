@@ -1,4 +1,5 @@
 import { STL_FIELDS } from "../fields.ts";
+import { GhlApiError } from "../ghl/client.ts";
 import type {
   FieldMap,
   GhlApi,
@@ -26,6 +27,8 @@ export class FakeGhl implements GhlApi {
   private seq = 0;
   readonly fieldMap: FieldMap = Object.fromEntries(STL_FIELDS.map((f) => [f.key, `fld_${f.key}`]));
   private failures = new Map<string, Error>();
+  /** When set, assigning a user outside this set fails like HighLevel does (400, confirmed live). */
+  validUserIds?: Set<string>;
 
   constructor(private readonly clock: () => Date = () => new Date()) {}
 
@@ -87,7 +90,17 @@ export class FakeGhl implements GhlApi {
     this.enter("updateContact");
     const c = this.contacts.get(id);
     if (!c) throw new Error(`contact ${id} not found`);
-    if (input.assignedTo !== undefined) c.assignedTo = input.assignedTo;
+    if (input.assignedTo !== undefined) {
+      if (this.validUserIds && !this.validUserIds.has(input.assignedTo)) {
+        throw new GhlApiError(
+          400,
+          "PUT",
+          `/contacts/${id}`,
+          `{"message":"User ${input.assignedTo} does not exist in this location."}`,
+        );
+      }
+      c.assignedTo = input.assignedTo;
+    }
     for (const f of input.customFields ?? []) {
       const hit = c.customFields.find((x) => x.id === f.id);
       if (hit) hit.value = f.fieldValue;

@@ -8,7 +8,7 @@ export interface GhlConfig {
   locationId: string;
   /** Header value for most endpoints. Current docs say `v3`. */
   apiVersion: string;
-  /** Header value for the users endpoint. The page I found documents `2023-02-21`. */
+  /** Header value for `/users/search`, which is documented under `2023-02-21`. Only used with a company id. */
   usersApiVersion: string;
   companyId?: string;
   /** If non empty, locationId must be in this list or the client refuses to start. */

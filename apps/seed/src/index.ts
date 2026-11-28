@@ -55,6 +55,29 @@ if (args.has("--ensure-fields") || args.has("--apply") || args.has("--cleanup"))
     process.exit(1);
   }
   const client = new GhlClient(config);
+  const verbose = args.has("--verbose");
+  /** With --verbose, prints one line per HighLevel call (name, milliseconds, failures). Never prints credentials. */
+  const traced = verbose
+    ? new Proxy(client, {
+        get(target, prop, receiver) {
+          const value = Reflect.get(target, prop, receiver);
+          if (typeof value !== "function") return value;
+          return async (...a: unknown[]) => {
+            const t0 = Date.now();
+            try {
+              const out = await value.apply(target, a);
+              console.log(`${new Date().toISOString()} ${String(prop)} ok ${Date.now() - t0}ms`);
+              return out;
+            } catch (err) {
+              console.log(
+                `${new Date().toISOString()} ${String(prop)} FAIL ${Date.now() - t0}ms ${err instanceof Error ? err.message : err}`,
+              );
+              throw err;
+            }
+          };
+        },
+      })
+    : client;
   if (args.has("--ensure-fields")) {
     const created = await client.ensureCustomFields();
     console.log(
@@ -62,7 +85,7 @@ if (args.has("--ensure-fields") || args.has("--apply") || args.has("--cleanup"))
     );
   }
   if (args.has("--cleanup")) {
-    const report = await cleanupSampleData(client, config.sampleTag, { dryRun: !args.has("--yes") });
+    const report = await cleanupSampleData(traced, config.sampleTag, { dryRun: !args.has("--yes") });
     console.log(report);
     if (report.dryRun)
       console.log(
@@ -71,7 +94,7 @@ if (args.has("--ensure-fields") || args.has("--apply") || args.has("--cleanup"))
   }
   if (args.has("--apply")) {
     const deps: CoreDeps = {
-      ghl: client,
+      ghl: traced,
       settings: DEFAULT_SETTINGS,
       rules: rules as RoutingRule[],
       agents: agents as Agent[],

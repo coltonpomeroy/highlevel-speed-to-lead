@@ -35,8 +35,15 @@ export async function runEscalation(deps: CoreDeps): Promise<EscalationReport> {
     for (const found of res.contacts) {
       report.checked++;
       try {
-        // Search results can lag behind writes, so confirm on the contact itself.
-        const contact: GhlContact = found.tags.length ? found : await deps.ghl.getContact(found.id);
+        // Search results lag behind writes by several seconds (confirmed live), so a stale hit can
+        // still say "waiting" for a lead that was just answered. Use the hit only to rule leads out,
+        // then confirm on the contact itself before creating a task.
+        const quick = readField(found, map, "inbound_at") ?? found.dateAdded;
+        if (quick && minutesBetween(quick, now) < deps.settings.escalationMinutes) {
+          report.skipped++;
+          continue;
+        }
+        const contact: GhlContact = await deps.ghl.getContact(found.id);
         if (!contact.tags.includes(TAGS.waiting) || contact.tags.includes(TAGS.escalated)) {
           report.skipped++;
           continue;

@@ -66,3 +66,25 @@ describe("applySeed", () => {
     expect(m.byAgent.length).toBeGreaterThan(1);
   });
 });
+
+describe("fixtures do not collide with the seed", () => {
+  it("uses different phone numbers and emails, so ingesting a fixture never rewrites a seeded lead", async () => {
+    const { readFileSync, readdirSync } = await import("node:fs");
+    const seed = generateSeed({ now: NOW, count: 200 });
+    const phones = new Set(seed.map((s) => s.lead.phone));
+    const emails = new Set(seed.map((s) => s.lead.email));
+    const dir = new URL("../../../fixtures/", import.meta.url);
+    const files = ["forms", "calls", "portal-emails"].flatMap((d) =>
+      readdirSync(new URL(`${d}/`, dir)).map((f) => `${d}/${f}`),
+    );
+    expect(files.length).toBeGreaterThanOrEqual(7);
+    for (const f of files) {
+      const text = readFileSync(new URL(f, dir), "utf8");
+      for (const m of text.matchAll(/\(?(\d{3})\)?[ .-]?(555)[ .-]?(\d{4})/g)) {
+        expect(phones.has(`+1${m[1]}${m[2]}${m[3]}`), `${f} phone ${m[0]}`).toBe(false);
+      }
+      for (const m of text.matchAll(/[\w.+-]+@example\.com/g))
+        expect(emails.has(m[0]), `${f} ${m[0]}`).toBe(false);
+    }
+  });
+});

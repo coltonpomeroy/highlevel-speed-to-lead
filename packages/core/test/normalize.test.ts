@@ -69,7 +69,7 @@ describe("web form", () => {
       channel: "web_form",
       intent: "buy",
       email: "sawyer.demoson@example.com",
-      phone: "+14055550177",
+      phone: "+15395550177",
       postalCode: "73116",
       firstName: "Sawyer",
       sourceId: "fixture-form-0001",
@@ -99,7 +99,7 @@ describe("portal email", () => {
       intent: "buy",
       name: "Jordan Example",
       email: "jordan.example@example.com",
-      phone: "+14055550142",
+      phone: "+15395550142",
       postalCode: "73116",
       source: "Sample Homes portal",
       sourceId: "<fixture-portal-0001@samplehomes.example>",
@@ -117,7 +117,7 @@ describe("portal email", () => {
     const lead = parsePortalEmail(fx("portal-emails/renter.eml"), NOW);
     expect(lead.intent).toBe("rent");
     expect(lead.email).toBeUndefined();
-    expect(lead.phone).toBe("+15805550188");
+    expect(lead.phone).toBe("+15395550188");
   });
 
   it("handles CRLF line endings", () => {
@@ -137,7 +137,7 @@ describe("call tracking", () => {
       channel: "call",
       intent: "sell",
       name: "Quinn Samplestone",
-      phone: "+14055550163",
+      phone: "+15395550163",
       postalCode: "73118",
       sourceId: "fixture-call-0001",
     });
@@ -146,7 +146,7 @@ describe("call tracking", () => {
   it("uses a placeholder name when the caller is unknown", () => {
     const lead = fromCallTracking(JSON.parse(fx("calls/answered-call-buyer.json")), NOW);
     expect(lead.name).toBe("Unknown Lead");
-    expect(lead.phone).toBe("+19185550121");
+    expect(lead.phone).toBe("+15395550121");
   });
 });
 

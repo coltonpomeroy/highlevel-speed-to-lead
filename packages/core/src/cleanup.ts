@@ -1,11 +1,19 @@
 import type { GhlApi } from "./ghl/api.ts";
 
+/** HighLevel answers a missing contact with a 400 "Contact not found" (confirmed live), not a 404. */
+export function isContactGone(err: unknown): boolean {
+  const e = err as { status?: number; body?: string; message?: string } | null;
+  if (!e) return false;
+  if (e.status === 404) return true;
+  return /not found/i.test(`${e.body ?? ""} ${e.message ?? ""}`);
+}
+
 export interface CleanupReport {
   tag: string;
   dryRun: boolean;
   found: number;
   deleted: number;
-  /** Contacts the search returned that do not actually carry the tag. Never deleted. */
+  /** Contacts that were already gone or no longer carry the tag. Search results can lag behind writes. */
   skipped: number;
   errors: { contactId: string; message: string }[];
 }
@@ -52,6 +60,10 @@ export async function cleanupSampleData(
       await ghl.deleteContact(id);
       report.deleted++;
     } catch (err) {
+      if (isContactGone(err)) {
+        report.skipped++;
+        continue;
+      }
       report.errors.push({ contactId: id, message: err instanceof Error ? err.message : String(err) });
     }
   }

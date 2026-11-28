@@ -80,3 +80,27 @@ describe("escalation", () => {
     expect(h.ghl.tasks).toHaveLength(120);
   });
 });
+
+describe("escalation with a lagging search index (confirmed live: search can be seconds behind)", () => {
+  it("does not escalate a lead that was answered but still looks waiting in search results", async () => {
+    const h = makeHarness();
+    const lead = await seed(h, new Date("2026-11-28T15:30:00.000Z"));
+    const stale = JSON.parse(JSON.stringify(h.ghl.contacts.get(lead.contactId)));
+    await recordFirstResponse(h.deps, lead.contactId, new Date("2026-11-28T15:35:00.000Z"));
+    h.ghl.searchContacts = async () => ({ contacts: [stale], total: 1 });
+    const report = await runEscalation(h.deps);
+    expect(report.escalated).toEqual([]);
+    expect(h.ghl.tasks).toHaveLength(0);
+  });
+
+  it("does not escalate a lead whose clock restarted but whose search hit still shows the old time", async () => {
+    const h = makeHarness();
+    const lead = await seed(h, new Date("2026-11-28T15:00:00.000Z"));
+    const stale = JSON.parse(JSON.stringify(h.ghl.contacts.get(lead.contactId)));
+    await processLead(h.deps, makeLead({ receivedAt: "2026-11-28T15:59:00.000Z" }));
+    await recordFirstResponse(h.deps, lead.contactId, new Date("2026-11-28T15:10:00.000Z"));
+    await processLead(h.deps, makeLead({ receivedAt: "2026-11-28T15:59:30.000Z" }));
+    h.ghl.searchContacts = async () => ({ contacts: [stale], total: 1 });
+    expect((await runEscalation(h.deps)).escalated).toEqual([]);
+  });
+});

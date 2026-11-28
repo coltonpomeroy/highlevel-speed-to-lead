@@ -92,3 +92,39 @@ describe("processLead", () => {
     expect(ghl.calls).toContain("addTags");
   });
 });
+
+describe("assignment and clearing (shapes confirmed against a live sandbox)", () => {
+  it("assigns in its own call after the custom fields", async () => {
+    const { deps, ghl } = makeHarness();
+    ghl.validUserIds = new Set(["user_l1"]);
+    const res = await processLead(deps, makeLead({ intent: "sell" }));
+    expect(res.assignedTo).toBe("user_l1");
+    expect(ghl.calls.filter((c) => c === "updateContact")).toHaveLength(2);
+    expect(ghl.contacts.get(res.contactId)!.assignedTo).toBe("user_l1");
+  });
+
+  it("keeps tracking the lead when HighLevel rejects the user id", async () => {
+    const { deps, ghl } = makeHarness();
+    ghl.validUserIds = new Set(["someone_else"]);
+    const res = await processLead(deps, makeLead({ intent: "sell" }));
+    expect(res.outcome).toBe("assigned");
+    expect(res.assignedTo).toBeUndefined();
+    expect(res.assignmentError).toMatch(/failed with 400/);
+    const c = ghl.contacts.get(res.contactId)!;
+    expect(c.tags).toContain(TAGS.waiting);
+    expect(ghl.field(c.id, "inbound_at")).toBe("2026-11-28T16:00:00.000Z");
+    expect(ghl.field(c.id, "agent_id")).toBe("l1");
+  });
+
+  it("clears minutes_to_respond for a returning contact", async () => {
+    const { deps, ghl, clock } = makeHarness();
+    const lead = makeLead({ intent: "sell" });
+    const first = await processLead(deps, lead);
+    clock.advanceMinutes(2);
+    await recordFirstResponse(deps, first.contactId, clock.now);
+    expect(ghl.field(first.contactId, "minutes_to_respond")).toBe(2);
+    clock.advanceMinutes(60 * 24);
+    await processLead(deps, { ...lead, receivedAt: clock.now.toISOString() });
+    expect(ghl.field(first.contactId, "minutes_to_respond")).toBe("");
+  });
+});

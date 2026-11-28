@@ -43,24 +43,25 @@ and contact ids, no names, emails or phone numbers.
 
 ## HighLevel endpoints used
 
-| Call                                          | Status                                                                  |
-| --------------------------------------------- | ----------------------------------------------------------------------- |
-| `POST /contacts/upsert`                       | Documented.                                                             |
-| `GET` and `PUT /contacts/{id}`                | Documented.                                                             |
-| `POST /contacts/{id}/tags`                    | Documented.                                                             |
-| `DELETE /contacts/{id}/tags`                  | Follows the documented path. Request body shape not yet confirmed live. |
-| `POST /contacts/search`                       | Documented. Cursor paging uses `searchAfter`.                           |
-| `POST /contacts/{id}/tasks`                   | Documented.                                                             |
-| `GET /users/search`                           | Documented under API version `2023-02-21`, hence a separate setting.    |
-| `GET` and `POST /locations/{id}/customFields` | Documented. Creation payload not yet confirmed live.                    |
-| `assignedTo` on `PUT /contacts/{id}`          | Follows the contact schema. Not yet confirmed live.                     |
+All of these were exercised against a live sandbox on 2026-11-28 unless noted.
 
-"Not yet confirmed live" means the first run against a demo sub-account is the check. The tests
-prove the service sends what this table says, not that HighLevel accepts it.
+| Call                                          | Status                                                                                                                                                                    |
+| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `POST /contacts/upsert`                       | Works. Tags are never sent here.                                                                                                                                          |
+| `GET` and `PUT /contacts/{id}`                | Works. `customFields: [{id, fieldValue}]`, and `""` clears a value.                                                                                                       |
+| `PUT /contacts/{id}` with `assignedTo`        | Validated by HighLevel. A user outside the location is a 400 that rejects the whole update, so assignment is its own call. Positive path not verified (no sandbox users). |
+| `POST` and `DELETE /contacts/{id}/tags`       | Works, body `{tags}`.                                                                                                                                                     |
+| `DELETE /contacts/{id}`                       | Works. A missing contact is a 400 "Contact not found". Used only by the seed cleanup, only for contacts that carry the sample tag.                                        |
+| `POST /contacts/search`                       | Works. Returns custom fields. Cursor is `searchAfter`. The index lags by several seconds.                                                                                 |
+| `POST /contacts/{id}/tasks`                   | Used by escalation (two leads escalated live).                                                                                                                            |
+| `GET /users/`                                 | Works without a company id. `GET /users/search` needs `GHL_COMPANY_ID`.                                                                                                   |
+| `GET` and `POST /locations/{id}/customFields` | Works.                                                                                                                                                                    |
+
+See [live-verification.md](live-verification.md) for what each call returned.
 
 ## Rate limits
 
-HighLevel documents 100 requests per 10 seconds and 200,000 per day per app and location. The client
+HighLevel documents 100 requests per 10 seconds and 200,000 per day per app and location. The free sandbox reported 25 per 10 seconds and 10,000 per day. The client
 tracks `X-RateLimit-Remaining` and the interval header, waits before the burst window is spent, and
 on a 429 waits for the window. If the daily remaining is 0 it throws `GhlRateLimitError` rather than
 holding the request. Private Integration tokens share their counters per location.

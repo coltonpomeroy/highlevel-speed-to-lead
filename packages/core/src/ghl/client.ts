@@ -120,6 +120,17 @@ export class GhlClient implements GhlApi {
           body: opts.body === undefined ? undefined : JSON.stringify(opts.body),
           signal: controller.signal,
         });
+      } catch (err) {
+        // Timeouts and network errors happen (one aborted a seed write in the live run). Retry only
+        // calls that are safe to repeat, and report the rest as a typed error.
+        clearTimeout(timer);
+        if (opts.idempotent && attempt < this.config.maxRetries) {
+          attempt++;
+          await this.sleep(500 * attempt);
+          continue;
+        }
+        const reason = err instanceof Error ? err.message : String(err);
+        throw new GhlApiError(0, method, path, `Request failed or timed out: ${reason}`);
       } finally {
         clearTimeout(timer);
       }
@@ -170,21 +181,30 @@ export class GhlClient implements GhlApi {
   }
 
   async updateContact(id: string, input: UpdateContactInput): Promise<void> {
-    await this.request("PUT", `/contacts/${encodeURIComponent(id)}`, { body: pruned(input as Json) });
+    await this.request("PUT", `/contacts/${encodeURIComponent(id)}`, {
+      body: pruned(input as Json),
+      idempotent: true,
+    });
   }
 
   async deleteContact(id: string): Promise<void> {
-    await this.request("DELETE", `/contacts/${encodeURIComponent(id)}`, {});
+    await this.request("DELETE", `/contacts/${encodeURIComponent(id)}`, { idempotent: true });
   }
 
   async addTags(id: string, tags: string[]): Promise<void> {
     if (tags.length === 0) return;
-    await this.request("POST", `/contacts/${encodeURIComponent(id)}/tags`, { body: { tags } });
+    await this.request("POST", `/contacts/${encodeURIComponent(id)}/tags`, {
+      body: { tags },
+      idempotent: true,
+    });
   }
 
   async removeTags(id: string, tags: string[]): Promise<void> {
     if (tags.length === 0) return;
-    await this.request("DELETE", `/contacts/${encodeURIComponent(id)}/tags`, { body: { tags } });
+    await this.request("DELETE", `/contacts/${encodeURIComponent(id)}/tags`, {
+      body: { tags },
+      idempotent: true,
+    });
   }
 
   async searchContacts(input: SearchContactsInput): Promise<SearchContactsResult> {
@@ -212,13 +232,23 @@ export class GhlClient implements GhlApi {
     });
   }
 
-  /** Lists users in the location. Used to map roster agents to HighLevel user ids. */
+  /**
+   * Lists users in the location. Used to map roster agents to HighLevel user ids.
+   * Live finding: `/users/search` requires a companyId (a location level token has none), while
+   * `GET /users/?locationId=` works without it. So the search endpoint is used only when
+   * GHL_COMPANY_ID is set. Users without access to the location are not listed.
+   */
   async searchUsers(): Promise<{ id: string; name: string; email?: string }[]> {
-    const res = await this.request<{ users?: Json[] }>("GET", "/users/search", {
-      query: { companyId: this.config.companyId, locationId: this.config.locationId },
-      version: this.config.usersApiVersion,
-      idempotent: true,
-    });
+    const res = this.config.companyId
+      ? await this.request<{ users?: Json[] }>("GET", "/users/search", {
+          query: { companyId: this.config.companyId, locationId: this.config.locationId },
+          version: this.config.usersApiVersion,
+          idempotent: true,
+        })
+      : await this.request<{ users?: Json[] }>("GET", "/users/", {
+          query: { locationId: this.config.locationId },
+          idempotent: true,
+        });
     return (res.users ?? []).map((u) => ({
       id: String(u["id"] ?? ""),
       name: String(u["name"] ?? `${u["firstName"] ?? ""} ${u["lastName"] ?? ""}`.trim()),

@@ -36,8 +36,9 @@ npm run seed -- --ensure-fields   # nine STL custom fields
 npm run seed -- --apply           # about 100 fictional leads, tagged sample-data
 ```
 
-To make assignment visible, add each demo user's HighLevel user id to `config/agents.json`
-(`GET /users/search` lists them). Without ids, leads are routed and tracked but the contact owner stays
+To make assignment visible, add each demo user's HighLevel user id to `config/agents.json`.
+The sandbox starts with no users in the location, and HighLevel rejects an id that is not in the
+location (the lead is still tracked, and the result carries an `assignmentError`). Without ids, leads are routed and tracked but the contact owner stays
 empty.
 
 ## 5. See the dashboard
