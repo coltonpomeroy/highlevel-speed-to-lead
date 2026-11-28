@@ -157,11 +157,11 @@ async function metrics(
     const config = options.deps ?? loadStaticConfig(env);
     return json(await buildSampleDashboard(config, now, days));
   }
-  if (env.DASHBOARD_PUBLIC !== "true" && !authorized(request, env, false)) {
-    return json({ ok: false, error: "Unauthorized." }, 401);
-  }
+  const keyed = authorized(request, env, false);
+  if (env.DASHBOARD_PUBLIC !== "true" && !keyed) return json({ ok: false, error: "Unauthorized." }, 401);
   const deps = options.deps ?? buildDeps(env);
-  return json(await buildDashboard(deps, days));
+  // Names go only to callers with the key. A public read gets ids and aggregates.
+  return json(await buildDashboard(deps, days, { includeNames: keyed }));
 }
 
 export async function handleRequest(

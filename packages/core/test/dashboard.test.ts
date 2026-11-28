@@ -131,3 +131,28 @@ describe("buildSampleDashboard", () => {
     expect(sample.metrics.byAgent).toEqual(live.dashboard.metrics.byAgent);
   });
 });
+
+describe("lead names in the waiting list", () => {
+  it("shows names to keyed callers and leaves them out when asked", async () => {
+    const h = makeHarness();
+    await processLead(
+      h.deps,
+      makeLead({ firstName: "Jordan", lastName: "Testwell", receivedAt: "2026-11-28T15:40:00.000Z" }),
+    );
+    const named = await buildDashboard(h.deps, 14);
+    expect(named.metrics.waitingNow[0]!.name).toBe("Jordan Testwell");
+    const anon = await buildDashboard(h.deps, 14, { includeNames: false });
+    expect(anon.metrics.waitingNow[0]).not.toHaveProperty("name");
+    expect(JSON.stringify(anon)).not.toContain("Testwell");
+  });
+
+  it("the sample dashboard lists fictional lead names", async () => {
+    const d = await buildSampleDashboard(
+      { settings: DEFAULT_SETTINGS, rules: TEST_RULES, agents: TEST_AGENTS },
+      new Date("2026-11-28T16:00:00.000Z"),
+      14,
+    );
+    expect(d.metrics.waitingNow.length).toBeGreaterThan(0);
+    for (const w of d.metrics.waitingNow) expect(w.name).toMatch(/\S+ \S+/);
+  });
+});

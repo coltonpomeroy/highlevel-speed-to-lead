@@ -39,7 +39,8 @@ one HTML page with inline script, served with a per request nonce and `default-s
 data is written to the page with `textContent` only.
 
 Live metrics need the ingest key unless `DASHBOARD_PUBLIC` is `true`. The payload holds aggregates
-and contact ids, no names, emails or phone numbers.
+and contact ids. Lead names (first and last only, never email or phone) appear only for callers with the
+key, so a publicly readable dashboard shows ids and aggregates.
 
 ## HighLevel endpoints used
 

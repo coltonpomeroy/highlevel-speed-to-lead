@@ -5,6 +5,8 @@ export interface ResponseRecord {
   inboundAt: string;
   firstResponseAt?: string | null;
   escalated?: boolean;
+  /** Display name. Optional, and left out of public payloads. */
+  name?: string;
 }
 
 export interface Breakdown {
@@ -20,7 +22,7 @@ export interface Breakdown {
 export interface Metrics extends Breakdown {
   byAgent: Breakdown[];
   bySource: Breakdown[];
-  waitingNow: { contactId: string; agentId: string; source: string; minutesWaiting: number }[];
+  waitingNow: { contactId: string; name?: string; agentId: string; source: string; minutesWaiting: number }[];
 }
 
 function minutes(r: ResponseRecord): number | null {
@@ -73,6 +75,7 @@ export function computeMetrics(records: ResponseRecord[], fastMinutes: number, n
     .filter((r) => !r.firstResponseAt)
     .map((r) => ({
       contactId: r.contactId,
+      ...(r.name ? { name: r.name } : {}),
       agentId: r.agentId,
       source: r.source,
       minutesWaiting: round1(Math.max(0, (now.getTime() - new Date(r.inboundAt).getTime()) / 60000)),

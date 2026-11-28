@@ -42,6 +42,7 @@ function toRecord(c: GhlContact, map: Record<string, string>): ResponseRecord | 
     agentId: readField(c, map, "agent_id") ?? "unassigned",
     source: readField(c, map, "lead_channel") ?? "unknown",
     inboundAt,
+    name: [c.firstName, c.lastName].filter(Boolean).join(" ") || undefined,
     // A lead tagged answered but missing the timestamp is counted as waiting rather than guessed.
     firstResponseAt: answered ? (readField(c, map, "first_response_at") ?? null) : null,
     escalated: c.tags.includes(TAGS.escalated),
@@ -108,10 +109,18 @@ function payload(
   };
 }
 
-/** Live dashboard data from HighLevel for the last `windowDays` days. */
-export async function buildDashboard(deps: CoreDeps, windowDays: number): Promise<DashboardPayload> {
+/**
+ * Live dashboard data from HighLevel for the last `windowDays` days. Lead names are included only
+ * when `includeNames` is true, so a publicly readable dashboard exposes ids and aggregates only.
+ */
+export async function buildDashboard(
+  deps: CoreDeps,
+  windowDays: number,
+  options: { includeNames?: boolean } = {},
+): Promise<DashboardPayload> {
   const { records, truncated } = await collectResponseRecords(deps, windowDays);
-  return payload(records, deps, deps.now(), windowDays, "highlevel", truncated);
+  const shown = options.includeNames === false ? records.map(({ name: _name, ...rest }) => rest) : records;
+  return payload(shown, deps, deps.now(), windowDays, "highlevel", truncated);
 }
 
 /**
@@ -135,6 +144,7 @@ export async function buildSampleDashboard(
     records.push({
       contactId: `sample_${i + 1}`,
       agentId: agent?.id ?? "unassigned",
+      name: item.lead.name,
       source: item.lead.channel,
       inboundAt: item.lead.receivedAt,
       firstResponseAt:

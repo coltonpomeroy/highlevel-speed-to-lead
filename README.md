@@ -154,9 +154,8 @@ The dashboard on fictional sample data (`/dashboard`, no HighLevel connection):
 
 ![Lead response dashboard on sample data](docs/screenshots/dashboard-sample.png)
 
-The same dashboard in Live mode, reading the free HighLevel sandbox (fictional contacts only):
-
-![Lead response dashboard reading a HighLevel sandbox](docs/screenshots/dashboard-live.png)
+Live mode reads a HighLevel sub-account instead (see [docs/live-verification.md](docs/live-verification.md)).
+Lead names show only to callers who send the access key.
 
 ## Never point this at a live account
 

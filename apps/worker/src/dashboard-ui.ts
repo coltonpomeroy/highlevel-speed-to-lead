@@ -140,7 +140,7 @@ export function dashboardHtml(nonce: string): string {
       t.appendChild(h);
       m.waitingNow.slice(0, 25).forEach(function (r) {
         var tr = el("tr");
-        tr.appendChild(el("td", r.contactId));
+        tr.appendChild(el("td", r.name || r.contactId));
         tr.appendChild(el("td", d.agentNames[r.agentId] || r.agentId));
         tr.appendChild(el("td", r.source));
         tr.appendChild(el("td", fmt(r.minutesWaiting), "num " + (r.minutesWaiting >= d.escalationMinutes ? "bad" : "warn")));
